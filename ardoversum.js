@@ -17,7 +17,7 @@ class ArdoversumHeroSheet extends api.HandlebarsApplicationMixin(sheets.ActorShe
 
   static PARTS = {
     main: {
-      template: "systems/ardoversum/templates/sheets/hero/main.hbs"
+      template: "systems/ardoversum/templates/sheets/actor.hbs"
     }
   };
 
@@ -48,10 +48,10 @@ class ArdoversumHeroSheet extends api.HandlebarsApplicationMixin(sheets.ActorShe
 
 Hooks.once("init", async function () {
   await foundry.applications.handlebars.loadTemplates([
-    "systems/ardoversum/templates/partials/hero-sheet-combat.hbs",
-    "systems/ardoversum/templates/partials/hero-sheet-skill-trees.hbs",
-    "systems/ardoversum/templates/partials/hero-sheet-equipment.hbs",
-    "systems/ardoversum/templates/partials/hero-sheet-notes.hbs"
+    "systems/ardoversum/templates/partials/combat.hbs",
+    "systems/ardoversum/templates/partials/equipment.hbs",
+    "systems/ardoversum/templates/partials/notes.hbs",
+    "systems/ardoversum/templates/partials/skill-trees.hbs"
   ]);
 
   apps.DocumentSheetConfig.unregisterSheet(foundry.documents.Actor, "core", foundry.appv1.sheets.ActorSheet);
