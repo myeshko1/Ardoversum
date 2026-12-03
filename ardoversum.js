@@ -46,6 +46,7 @@ class ArdoversumHeroSheet extends api.HandlebarsApplicationMixin(sheets.ActorShe
   }
 }
 
+// Rejestracja szablonów częściowych
 Hooks.once("init", async function () {
   await foundry.applications.handlebars.loadTemplates([
     "systems/ardoversum/templates/partials/combat.hbs",
@@ -54,14 +55,15 @@ Hooks.once("init", async function () {
     "systems/ardoversum/templates/partials/skill-trees.hbs"
   ]);
 
-  apps.DocumentSheetConfig.unregisterSheet(foundry.documents.Actor, "core", foundry.appv1.sheets.ActorSheet);
+  /* apps.DocumentSheetConfig.unregisterSheet(foundry.documents.Actor, "core", foundry.appv1.sheets.ActorSheet); */
   apps.DocumentSheetConfig.registerSheet(foundry.documents.Actor, "ardoversum", ArdoversumHeroSheet, {
     types: ["hero"],
     makeDefault: true
   });
+  /*
   apps.DocumentSheetConfig.registerSheet(CustomItemSheet, {
     types: ["equipment"],
     makeDefault: true,
     label: "Moja karta przedmiotu"
-  });
+  }); */
 });
