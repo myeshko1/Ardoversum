@@ -1,27 +1,30 @@
-
-<form>
+<div class="ardoversum-item">
     <header class="sheet-header">
         <img
             src="{{item.img}}"
             data-edit="img"
-            width="64"
-            height="64"
+            width="80"
+            height="80"
+            alt="{{item.name}}"
         />
 
-        <input
-            type="text"
-            name="name"
-            value="{{item.name}}"
-            placeholder="Nazwa przedmiotu"
-        />
+        <div class="item-header-fields">
+            <label>Nazwa przedmiotu</label>
+            <input
+                type="text"
+                name="name"
+                value="{{item.name}}"
+                placeholder="Nazwa przedmiotu"
+            />
+        </div>
     </header>
 
     <section class="sheet-body">
-        <h3>Opis</h3>
+        <h3>Opis przedmiotu</h3>
 
         <textarea
-            name="system.description"
-            placeholder="Opis przedmiotu..."
-        >{{system.description}}</textarea>
+            name="system.description.value"
+            placeholder="Opisz ten przedmiot..."
+        >{{system.description.value}}</textarea>
     </section>
-</form>
+</div>

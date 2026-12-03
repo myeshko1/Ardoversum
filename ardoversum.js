@@ -1,3 +1,5 @@
+import { CustomItemSheet } from "./modules/sheets/item-sheet.js";
+
 const { api, sheets, apps } = foundry.applications;
 
 class ArdoversumHeroSheet extends api.HandlebarsApplicationMixin(sheets.ActorSheetV2) {
@@ -55,15 +57,13 @@ Hooks.once("init", async function () {
     "systems/ardoversum/templates/partials/skill-trees.hbs"
   ]);
 
-  /* apps.DocumentSheetConfig.unregisterSheet(foundry.documents.Actor, "core", foundry.appv1.sheets.ActorSheet); */
   apps.DocumentSheetConfig.registerSheet(foundry.documents.Actor, "ardoversum", ArdoversumHeroSheet, {
     types: ["hero"],
     makeDefault: true
   });
-  /*
-  apps.DocumentSheetConfig.registerSheet(CustomItemSheet, {
+  apps.DocumentSheetConfig.registerSheet(foundry.documents.Item, "ardoversum", CustomItemSheet, {
     types: ["equipment"],
     makeDefault: true,
-    label: "Moja karta przedmiotu"
-  }); */
+    label: "Ardoversum - wyposażenie"
+  });
 });
