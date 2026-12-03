@@ -1,0 +1,67 @@
+const { api, sheets, apps } = foundry.applications;
+
+class ArdoversumHeroSheet extends api.HandlebarsApplicationMixin(sheets.ActorSheetV2) {
+  static DEFAULT_OPTIONS = {
+    classes: ["ardoversum", "sheet", "actor"],
+    position: {
+      width: 850,
+      height: 700
+    },
+    window: {
+      resizable: true
+    },
+    form: {
+      submitOnChange: true
+    }
+  };
+
+  static PARTS = {
+    main: {
+      template: "systems/ardoversum/templates/sheets/hero/main.hbs"
+    }
+  };
+
+  // Konfiguracja grupy zakładek "primary-tabs" zgodna z Twoim main.hbs
+  static TABS = {
+    "primary-tabs": {
+      tabs: [
+        { id: "tab1" },
+        { id: "tab2" },
+        { id: "tab3" },
+        { id: "tab4" },
+      ],
+      initial: "tab1"
+    }
+  };
+
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
+    context.actor = this.document;
+    context.system = this.document.system;
+    context.skillTrees = this.document.items.filter(item => item.type === "skill_tree");
+    context.perks = this.document.items.filter(item => item.type === "perk");
+    // Przekazanie stanu zakładek (aktywna klasa CSS) do szablonu
+    context.tabs = this._prepareTabs("primary-tabs");
+    return context;
+  }
+}
+
+Hooks.once("init", async function () {
+  await foundry.applications.handlebars.loadTemplates([
+    "systems/ardoversum/templates/partials/hero-sheet-combat.hbs",
+    "systems/ardoversum/templates/partials/hero-sheet-skill-trees.hbs",
+    "systems/ardoversum/templates/partials/hero-sheet-equipment.hbs",
+    "systems/ardoversum/templates/partials/hero-sheet-notes.hbs"
+  ]);
+
+  apps.DocumentSheetConfig.unregisterSheet(foundry.documents.Actor, "core", foundry.appv1.sheets.ActorSheet);
+  apps.DocumentSheetConfig.registerSheet(foundry.documents.Actor, "ardoversum", ArdoversumHeroSheet, {
+    types: ["hero"],
+    makeDefault: true
+  });
+  apps.DocumentSheetConfig.registerSheet(CustomItemSheet, {
+    types: ["equipment"],
+    makeDefault: true,
+    label: "Moja karta przedmiotu"
+  });
+});

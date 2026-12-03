@@ -1,0 +1,27 @@
+
+<form>
+    <header class="sheet-header">
+        <img
+            src="{{item.img}}"
+            data-edit="img"
+            width="64"
+            height="64"
+        />
+
+        <input
+            type="text"
+            name="name"
+            value="{{item.name}}"
+            placeholder="Nazwa przedmiotu"
+        />
+    </header>
+
+    <section class="sheet-body">
+        <h3>Opis</h3>
+
+        <textarea
+            name="system.description"
+            placeholder="Opis przedmiotu..."
+        >{{system.description}}</textarea>
+    </section>
+</form>

@@ -1,0 +1,127 @@
+{
+   "Actor": {
+      "types": [
+         "hero",
+         "creature"
+      ],
+      "hero": {
+         "name": "",
+         "vocation": "",
+         "bio": "",
+         "notes": "",
+         "hopePoints": 0,
+         "stress": 0,
+         "initiative": 0,
+         "spirit": {
+            "current": 0,
+            "max": 0
+         },
+         "movement": 0,
+         "carry_weight": {
+            "current": 0,
+            "max": 0
+         },
+         "statistics": {
+            "body": {
+               "current": 0,
+               "abilities": {
+                  "athletics": 0,
+                  "agility": 0,
+                  "endurance": 0
+               }
+            },
+            "combat_prowess": {
+               "current": 0,
+               "abilities": {
+                  "fighting": 0,
+                  "accuracy": 0,
+                  "tactics": 0
+               }
+            },
+            "practice": {
+               "current": 0,
+               "abilities": {
+                  "craft": 0,
+                  "tinkery": 0,
+                  "healing": 0
+               }
+            },
+            "senses": {
+               "current": 0,
+               "abilities": {
+                  "awareness": 0,
+                  "hiddenness": 0,
+                  "track": 0
+               }
+            },
+            "mind": {
+               "current": 0,
+               "abilities": {
+                  "focus": 0,
+                  "knowledge": 0,
+                  "investigation": 0
+               }
+            },
+            "relations": {
+               "current": 0,
+               "abilities": {
+                  "influence": 0,
+                  "insight": 0,
+                  "etiquette": 0
+               }
+            }
+         },
+         "skill_trees": [],
+         "perks": [],
+         "injuries": [],
+         "equipment": []
+      }
+   },
+   "Item": {
+      "types": [
+         "skill",
+         "perk",
+         "injury",
+         "weapon",
+         "armor",
+         "equipment",
+         "consumable"
+      ],
+      "templates": {
+         "item": {
+            "effects": [],
+            "description": ""
+         }
+      },
+      "weapon": {
+         "templates": ["item"],
+         "type": "equipment",
+         "quantity": 1,
+         "range": "",
+         "attacks": []
+      },
+      "armor": {
+         "templates": ["item"],
+         "type": "equipment",
+         "quantity": 1,
+         "defense": ""
+      },
+      "skill": {
+         "templates": ["item"]
+      },
+      "skill_tree": {
+         "templates": ["item"],
+         "skills": [],
+         "level": 0,
+         "tests_needed": 0,
+         "tests_passed": 0
+      },
+      "perks": {
+         "templates": ["item"],
+         "type": ""
+      },
+      "injury": {
+         "templates": ["item"]
+      }
+   }
+}

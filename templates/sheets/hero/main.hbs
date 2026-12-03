@@ -1,0 +1,222 @@
+<div class="main">
+   <div class="header">
+      <div class="info">
+         <div class="portrait">
+            <img src="{{actor.img}}" alt="{{actor.name}}" data-edit="img" title="{{actor.name}}" />
+            <label>{{actor.name}}</label>
+         </div>
+         <div class="class">
+            <input type="text" name="system.vocation" value="{{system.vocation}}" placeholder="Powołanie">
+         </div>
+         <div class="hopePoints">
+            <label>Punkty Nadziei</label>
+            <input type="number" name="system.hopePoints" value="{{system.hopePoints}}">
+            
+         </div>
+      </div>
+
+      <!-- Bloki statystyk -->
+      <div class="statistics">
+         <!-- STATYSTYKA -->
+         <div class="stat-block">
+            <div class="stat">
+               <label>Ciało</label>
+               <input type="number" name="system.statistics.body.current" value="{{system.statistics.body.current}}">
+            </div>
+            <!-- BIEGŁOŚCI -->
+            <div class="abilities-list">
+               <div class="ability">
+                  <label>Atletyka</label>
+                  <input type="number"
+                     name="system.statistics.body.abilities.athletics"
+                     value="{{system.statistics.body.abilities.athletics}}">
+               </div>
+               <div class="ability">
+                  <label>Zwinność</label>
+                  <input type="number"
+                     name="system.statistics.body.abilities.agility"
+                     value="{{system.statistics.body.abilities.agility}}">
+               </div>
+               
+               <div class="ability">
+                  <label>Wytrwałość</label>
+                  <input type="number"
+                     name="system.statistics.body.abilities.endurance"
+                     value="{{system.statistics.body.abilities.endurance}}">
+               </div>
+            </div>
+         </div>
+         <!-- STATYSTYKA -->
+         <div class="stat-block">
+            <div class="stat">
+               <label>Walka</label>
+               <input type="number" name="system.statistics.combat_prowess.current" value="{{system.statistics.combat_prowess.current}}">
+            </div>
+            <!-- BIEGŁOŚCI -->
+            <div class="abilities-list">
+               <div class="ability">
+                  <label>Walka</label>
+                  <input type="number"
+                     name="system.statistics.combat_prowess.abilities.fighting"
+                     value="{{system.statistics.combat_prowess.abilities.fighting}}">
+               </div>
+               <div class="ability">
+                  <label>Celność</label>
+                  <input type="number"
+                     name="system.statistics.combat_prowess.abilities.accuracy"
+                     value="{{system.statistics.combat_prowess.abilities.accuracy}}">
+               </div>
+               
+               <div class="ability">
+                  <label>Taktyka</label>
+                  <input type="number"
+                     name="system.statistics.combat_prowess.abilities.tactics"
+                     value="{{system.statistics.combat_prowess.abilities.tactics}}">
+               </div>
+            </div>
+         </div>
+         <!-- STATYSTYKA -->
+         <div class="stat-block">
+            <div class="stat">
+               <label>Praktyka</label>
+               <input type="number" name="system.statistics.practice.current" value="{{system.statistics.practice.current}}">
+            </div>
+            <!-- BIEGŁOŚCI -->
+            <div class="abilities-list">
+               <div class="ability">
+                  <label>Rzemiosło</label>
+                  <input type="number"
+                     name="system.statistics.practice.abilities.craft"
+                     value="{{system.statistics.practice.abilities.craft}}">
+               </div>
+               <div class="ability">
+                  <label>Zaradność</label>
+                  <input type="number"
+                     name="system.statistics.practice.abilities.tinkery"
+                     value="{{system.statistics.practice.abilities.tinkery}}">
+               </div>
+               
+               <div class="ability">
+                  <label>Medycyna</label>
+                  <input type="number"
+                     name="system.statistics.practice.abilities.healing"
+                     value="{{system.statistics.practice.abilities.healing}}">
+               </div>
+            </div>
+         </div>
+         <!-- STATYSTYKA -->
+         <div class="stat-block">
+            <div class="stat">
+               <label>Zmysły</label>
+               <input type="number" name="system.statistics.senses.current" value="{{system.statistics.senses.current}}">
+            </div>
+            <!-- BIEGŁOŚCI -->
+            <div class="abilities-list">
+               <div class="ability">
+                  <label>Czujność</label>
+                  <input type="number"
+                     name="system.statistics.senses.abilities.awareness"
+                     value="{{system.statistics.senses.abilities.awareness}}">
+               </div>
+               <div class="ability">
+                  <label>Skrytość</label>
+                  <input type="number"
+                     name="system.statistics.senses.abilities.hiddenness"
+                     value="{{system.statistics.senses.abilities.hiddenness}}">
+               </div>
+               
+               <div class="ability">
+                  <label>Tropienie</label>
+                  <input type="number"
+                     name="system.statistics.senses.abilities.track"
+                     value="{{system.statistics.senses.abilities.track}}">
+               </div>
+            </div>
+         </div>
+         <!-- STATYSTYKA -->
+         <div class="stat-block">
+            <div class="stat">
+               <label>Umysł</label>
+               <input type="number" name="system.statistics.mind.current" value="{{system.statistics.mind.current}}">
+            </div>
+            <!-- BIEGŁOŚCI -->
+            <div class="abilities-list">
+               <div class="ability">
+                  <label>Skupienie</label>
+                  <input type="number"
+                     name="system.statistics.mind.abilities.focus"
+                     value="{{system.statistics.mind.abilities.focus}}">
+               </div>
+               <div class="ability">
+                  <label>Wiedza</label>
+                  <input type="number"
+                     name="system.statistics.mind.abilities.knowledge"
+                     value="{{system.statistics.mind.abilities.knowledge}}">
+               </div>
+               
+               <div class="ability">
+                  <label>Śledztwo</label>
+                  <input type="number"
+                     name="system.statistics.mind.abilities.investigation"
+                     value="{{system.statistics.mind.abilities.investigation}}">
+               </div>
+            </div>
+         </div>
+         <!-- STATYSTYKA -->
+         <div class="stat-block">
+            <div class="stat">
+               <label>Relacje</label>
+               <input type="number" name="system.statistics.relations.current" value="{{system.statistics.relations.current}}">
+            </div>
+            <!-- BIEGŁOŚCI -->
+            <div class="abilities-list">
+               <div class="ability">
+                  <label>Wpływ</label>
+                  <input type="number"
+                     name="system.statistics.relations.abilities.influence"
+                     value="{{system.statistics.relations.abilities.influence}}">
+               </div>
+               <div class="ability">
+                  <label>Przenikliwość</label>
+                  <input type="number"
+                     name="system.statistics.relations.abilities.insight"
+                     value="{{system.statistics.relations.abilities.insight}}">
+               </div>
+               
+               <div class="ability">
+                  <label>Obycie</label>
+                  <input type="number"
+                     name="system.statistics.relations.abilities.etiquette"
+                     value="{{system.statistics.relations.abilities.etiquette}}">
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+   
+   <!-- Nawigacja zakładek wymagana przez TABS w ActorSheetV2 -->
+   <nav class="sheet-tabs tabs" data-group="primary-tabs">
+      <a class="item" data-action="tab" data-group="primary-tabs" data-tab="tab1">Walka</a>
+      <a class="item" data-action="tab" data-group="primary-tabs" data-tab="tab2">Umiejętności</a>
+      <a class="item" data-action="tab" data-group="primary-tabs" data-tab="tab3">Wyposażenie</a>
+      <a class="item" data-action="tab" data-group="primary-tabs" data-tab="tab4">Notatki</a>
+   </nav>
+   <div class="lower_page">
+      <div class="content_box">
+         <section class="content">
+            <div class="tab {{tabs.tab1.cssClass}}" data-tab="tab1" data-group="primary-tabs">
+               {{> "systems/ardoversum/templates/partials/hero-sheet-combat.hbs"}}
+            </div>
+            <div class="tab {{tabs.tab2.cssClass}}" data-tab="tab2" data-group="primary-tabs">
+               {{> "systems/ardoversum/templates/partials/hero-sheet-skill-trees.hbs"}}
+            </div>
+            <div class="tab {{tabs.tab3.cssClass}}" data-tab="tab3" data-group="primary-tabs">
+               {{> "systems/ardoversum/templates/partials/hero-sheet-equipment.hbs"}}
+            </div>
+            <div class="tab {{tabs.tab4.cssClass}}" data-tab="tab4" data-group="primary-tabs">
+               {{> "systems/ardoversum/templates/partials/hero-sheet-notes.hbs"}}
+            </div>
+         </section>
+      </div>
+   </div>
+</div>

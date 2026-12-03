@@ -1,0 +1,45 @@
+<div class="hero-sheet-panel">
+   <div class="left">
+      <h2>Perki</h2>
+      {{#each perks}}
+         <div class="perk item" data-item-id="{{id}}">
+            <h3>{{name}}</h3>
+            {{#if system.description}}
+               <p>{{system.description}}</p>
+            {{/if}}
+         </div>
+      {{else}}
+         <p>Brak perków.</p>
+      {{/each}}
+   </div>
+   <div class="right">
+      <h1>Umiejętności</h1>
+      {{#each skillTrees}}
+         <div class="skill-tree item" data-item-id="{{id}}">
+            <h2>{{name}}</h2>
+            {{#if system.description}}
+               <p>{{system.description}}</p>
+            {{/if}}
+            <div class="skill-tree-progress">
+               <span>Poziom: {{system.level}}</span>
+               <span>Testy: {{system.tests_passed}} / {{system.tests_needed}}</span>
+            </div>
+            {{#if system.skills.length}}
+               <ul class="skills">
+                  {{#each system.skills}}
+                     <li>
+                        {{#if name}}
+                           {{name}}
+                        {{else}}
+                           {{this}}
+                        {{/if}}
+                     </li>
+                  {{/each}}
+               </ul>
+            {{/if}}
+         </div>
+      {{else}}
+         <p>Brak drzewek umiejętności.</p>
+      {{/each}}
+   </div>
+</div>

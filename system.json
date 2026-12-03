@@ -1,0 +1,56 @@
+{
+   "id": "ardoversum",
+   "title": "Ardoversum: Kompendium Światła & Nocy",
+   "description": "Ardoversum to przepełniony ciemnością świat, w którym bohaterowie są niczym biały płomyczek nadziei w otaczającej ich wszechobecnej czerni.",
+   "version": "0.2.1",
+   "compatibility": {
+      "minimum": "14",
+      "verified": 14
+   },
+   "authors": [{
+      "name": "Kacper 'Myeshko' Maciejewski",
+      "email": "wilkx12@gmail.com",
+      "discord": "myeshko1"
+   }],
+   "esmodules": [
+      "ardoversum.js"
+   ],
+   "documentTypes": {
+      "Actor": {
+         "hero": {},
+         "npc": {},
+         "boss": {},
+         "pawn": {}
+      },
+      "Item": {
+         "perk": {"htmlFields": ["description.value"]},
+         "skill": {"htmlFields": ["description.value"]},
+         "injury": {"htmlFields": ["description.value"]},
+         "weapon": {"htmlFields": ["description.value"]},
+         "action": {"htmlFields": ["description.value"]},
+         "armor": {"htmlFields": ["description.value"]},
+         "equipment": {"htmlFields": ["description.value"]}
+      }
+   },
+   "styles": [
+      "ardoversum.css"
+   ],
+   "languages": [{
+      "lang": "pl",
+      "name": "Polski",
+      "path": "lang/pl.json"
+   },
+   {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+   }],
+   "socket": false,
+   "grid": {
+      "distance": 1,
+      "units": "m"
+   },
+   "url": "https://github.com/myeshko1/Ardoversum/",
+   "manifest": "https://github.com/myeshko1/Ardoversum/releases/latest/download/system.json",
+   "download": "https://github.com/myeshko1/Ardoversum/releases/download/v0.2.1/system.zip"
+}
