@@ -1,10 +1,10 @@
-import { WeaponModel } from "./modules/data/items/weapon.js";
-import { ArmorModel } from "./modules/data/items/armor.js";
-import { EquipmentModel } from "./modules/data/items/equipment.js";
-import { SkillModel } from "./modules/data/items/skill.js";
-import { PerkModel } from "./modules/data/items/perk.js";
-import { HeroModel } from "./modules/data/actors/hero.js";
-import { NpcModel } from "./modules/data/actors/npc.js";
+// import { WeaponModel } from "./modules/data/items/weapon.js";
+// import { ArmorModel } from "./modules/data/items/armor.js";
+// import { EquipmentModel } from "./modules/data/items/equipment.js";
+// import { SkillModel } from "./modules/data/items/skill.js";
+// import { PerkModel } from "./modules/data/items/perk.js";
+// import { HeroModel } from "./modules/data/actors/hero.js";
+// import { NpcModel } from "./modules/data/actors/npc.js";
 
 const { api, sheets, apps } = foundry.applications;
 
@@ -12,8 +12,8 @@ class ArdoversumHeroSheet extends api.HandlebarsApplicationMixin(sheets.ActorShe
   static DEFAULT_OPTIONS = {
     classes: ["ardoversum", "sheet", "actor"],
     position: {
-      width: 850,
-      height: 700
+      width: 1250,
+      height: 900
     },
     window: {
       resizable: true
@@ -56,29 +56,33 @@ class ArdoversumHeroSheet extends api.HandlebarsApplicationMixin(sheets.ActorShe
 
 // Rejestracja szablonów częściowych
 Hooks.once("init", async function () {
+
+  // Ładowanie partiali arkusza bohatera
   await foundry.applications.handlebars.loadTemplates([
     "systems/ardoversum/templates/partials/combat.hbs",
+    "systems/ardoversum/templates/partials/skill-trees.hbs",
     "systems/ardoversum/templates/partials/equipment.hbs",
-    "systems/ardoversum/templates/partials/notes.hbs",
-    "systems/ardoversum/templates/partials/skill-trees.hbs"
+    "systems/ardoversum/templates/partials/notes.hbs"
   ]);
 
-  // Rejestracja modeli
-  CONFIG.Item.dataModels.weapon = WeaponModel;
-  CONFIG.Item.dataModels.armor = ArmorModel;
-  CONFIG.Item.dataModels.equipment = EquipmentModel;
-  CONFIG.Item.dataModels.skill = SkillModel;
-  CONFIG.Item.dataModels.perk = PerkModel;
-  CONFIG.Actor.dataModels.hero = HeroModel;
-  CONFIG.Actor.dataModels.npc = NpcModel;
+  //CONFIG.Actor.dataModels.hero = HeroModel;
+  // CONFIG.Actor.dataModels.npc = NpcModel;
+  // CONFIG.Item.dataModels.weapon = WeaponModel;
+  // CONFIG.Item.dataModels.armor = ArmorModel;
+  // CONFIG.Item.dataModels.equipment = EquipmentModel;
+  // CONFIG.Item.dataModels.skill = SkillModel;
+  // CONFIG.Item.dataModels.perk = PerkModel;
 
-  apps.DocumentSheetConfig.registerSheet(foundry.documents.Actor, "ardoversum", ArdoversumHeroSheet, {
-    types: ["hero"],
-    makeDefault: true
-  });
-  apps.DocumentSheetConfig.registerSheet(foundry.documents.Item, "ardoversum", CustomItemSheet, {
-    types: ["equipment"],
-    makeDefault: true,
-    label: "Ardoversum - wyposażenie"
-  });
+  // Rejestracja własnego arkusza bohatera
+  apps.DocumentSheetConfig.registerSheet(
+    foundry.documents.Actor,
+    "ardoversum",
+    ArdoversumHeroSheet,
+    {
+      types: ["hero"],
+      makeDefault: true,
+      label: "Ardoversum - Karta bohatera"
+    }
+  );
+
 });

@@ -1,7 +1,7 @@
 class ArdoversumHeroSheet extends api.HandlebarsApplicationMixin(sheets.ActorSheetV2) {
    static DEFAULT_OPTIONS = {
       classes: ["ardoversum", "sheet", "actor"],
-      position: { width: 650 },
+      position: { width: 850, height: 700 },
       window: { resizable: true },
       form: { submitOnChange: true }
    };
