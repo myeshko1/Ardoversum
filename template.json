@@ -2,72 +2,144 @@
    "Actor": {
       "types": [
          "hero",
-         "creature"
+         "npc"
       ],
       "hero": {
-         "name": "",
-         "vocation": "",
-         "bio": "",
-         "notes": "",
-         "hopePoints": 0,
-         "stress": 0,
-         "initiative": 0,
-         "spirit": {
-            "current": 0,
-            "max": 0
+         "info": {
+            "vocation": "",
+            "bio": "",
+            "notes": ""
          },
-         "movement": 0,
-         "carry_weight": {
-            "current": 0,
-            "max": 0
+         "additionals": {
+            "hopePoints": 0,
+            "stress": 0,
+            "spirit": {
+               "current": 0,
+               "bonus": 0,
+               "max": 0
+            },
+            "movement": 0,
+            "carry_weight": {
+               "current": 0,
+               "max": 0
+            }
          },
          "statistics": {
             "body": {
-               "current": 0,
+               "value": "1d4",
                "abilities": {
-                  "athletics": 0,
-                  "agility": 0,
-                  "endurance": 0
+                  "athletics": [ "1d4", "", "" ],
+                  "agility": [ "1d4", "", "" ],
+                  "endurance": [ "1d4", "", "" ]
                }
             },
             "combat_prowess": {
-               "current": 0,
+               "value": "1d4",
                "abilities": {
-                  "fighting": 0,
-                  "accuracy": 0,
-                  "tactics": 0
+                  "fighting": [ "1d4", "", "" ],
+                  "accuracy": [ "1d4", "", "" ],
+                  "tactics": [ "1d4", "", "" ]
                }
             },
             "practice": {
-               "current": 0,
+               "value": "1d4",
                "abilities": {
-                  "craft": 0,
-                  "tinkery": 0,
-                  "healing": 0
+                  "craft": [ "1d4", "", "" ],
+                  "tinkery": [ "1d4", "", "" ],
+                  "healing": [ "1d4", "", "" ]
                }
             },
             "senses": {
-               "current": 0,
+               "value": "1d4",
                "abilities": {
-                  "awareness": 0,
-                  "hiddenness": 0,
-                  "track": 0
+                  "awareness": [ "1d4", "", "" ],
+                  "hiddenness": [ "1d4", "", "" ],
+                  "track": [ "1d4", "", "" ]
                }
             },
             "mind": {
-               "current": 0,
+               "value": "1d4",
                "abilities": {
-                  "focus": 0,
-                  "knowledge": 0,
-                  "investigation": 0
+                  "focus": [ "1d4", "", "" ],
+                  "knowledge": [ "1d4", "", "" ],
+                  "investigation": [ "1d4", "", "" ]
                }
             },
             "relations": {
-               "current": 0,
+               "value": "1d4",
                "abilities": {
-                  "influence": 0,
-                  "insight": 0,
-                  "etiquette": 0
+                  "influence": [ "1d4", "", "" ],
+                  "insight": [ "1d4", "", "" ],
+                  "etiquette": [ "1d4", "", "" ]
+               }
+            }
+         },
+         "skill_trees": [],
+         "perks": [],
+         "injuries": [],
+         "equipment": []
+      },
+      "npc": {
+         "info": {
+            "bio": "",
+            "GMnotes": ""
+         },
+         "additionals": {
+            "stress": 0,
+            "spirit": {
+               "current": 0,
+               "bonus": 0,
+               "max": 0
+            },
+            "movement": 0
+         },
+         "statistics": {
+            "body": {
+               "value": "1d4",
+               "abilities": {
+                  "athletics": "1d4",
+                  "agility": "1d4",
+                  "endurance": "1d4"
+               }
+            },
+            "combat_prowess": {
+               "value": "1d4",
+               "abilities": {
+                  "fighting": "1d4",
+                  "accuracy": "1d4",
+                  "tactics": "1d4"
+               }
+            },
+            "practice": {
+               "value": "1d4",
+               "abilities": {
+                  "craft": "1d4",
+                  "tinkery": "1d4",
+                  "healing": "1d4"
+               }
+            },
+            "senses": {
+               "value": "1d4",
+               "abilities": {
+                  "awareness": "1d4",
+                  "hiddenness": "1d4",
+                  "track": "1d4"
+               }
+            },
+            "mind": {
+               "value": "1d4",
+               "abilities": {
+                  "focus": "1d4",
+                  "knowledge": "1d4",
+                  "investigation": "1d4"
+               }
+            },
+            "relations": {
+               "value": "1d4",
+               "abilities": {
+                  "influence": "1d4",
+                  "insight": "1d4",
+                  "etiquette": "1d4"
                }
             }
          },
@@ -79,49 +151,52 @@
    },
    "Item": {
       "types": [
-         "skill",
-         "perk",
-         "injury",
-         "weapon",
-         "armor",
          "equipment",
-         "consumable"
+         "action",
+         "weapon",
+         "perk",
+         "skill",
+         "injury",
+         "armor"
       ],
-      "templates": {
-         "item": {
-            "effects": [],
-            "description": ""
-         }
+      "templates": ["equipment"],
+      "equipment": {
+         "quantity": 1,
+         "weight": 0,
+         "qualities": [""],
+         "description": ""
       },
       "weapon": {
-         "templates": ["item"],
-         "type": "equipment",
-         "quantity": 1,
-         "range": "",
-         "attacks": []
+         "templates": ["equipment"],
+         "range": "0",
+         "damage": "",
+         "actions": []
       },
       "armor": {
-         "templates": ["item"],
-         "type": "equipment",
-         "quantity": 1,
+         "templates": ["equipment"],
          "defense": ""
       },
-      "skill": {
-         "templates": ["item"]
+      "action": {
+         "cost": 0,
+         "value": "0",
+         "ability": "",
+         "description": ""
       },
-      "skill_tree": {
-         "templates": ["item"],
+      "skill": {
          "skills": [],
          "level": 0,
-         "tests_needed": 0,
-         "tests_passed": 0
+         "tests_required": 0,
+         "tests_passed": 0,
+         "description": ""
       },
       "perks": {
-         "templates": ["item"],
-         "type": ""
+         "level": 0,
+         "description": ""
       },
       "injury": {
-         "templates": ["item"]
+         "location": "",
+         "severity": "",
+         "description": ""
       }
    }
 }

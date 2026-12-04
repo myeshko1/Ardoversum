@@ -1,4 +1,10 @@
-import { CustomItemSheet } from "./modules/sheets/item-sheet.js";
+import { WeaponModel } from "./modules/data/items/weapon.js";
+import { ArmorModel } from "./modules/data/items/armor.js";
+import { EquipmentModel } from "./modules/data/items/equipment.js";
+import { SkillModel } from "./modules/data/items/skill.js";
+import { PerkModel } from "./modules/data/items/perk.js";
+import { HeroModel } from "./modules/data/actors/hero.js";
+import { NpcModel } from "./modules/data/actors/npc.js";
 
 const { api, sheets, apps } = foundry.applications;
 
@@ -56,6 +62,15 @@ Hooks.once("init", async function () {
     "systems/ardoversum/templates/partials/notes.hbs",
     "systems/ardoversum/templates/partials/skill-trees.hbs"
   ]);
+
+  // Rejestracja modeli
+  CONFIG.Item.dataModels.weapon = WeaponModel;
+  CONFIG.Item.dataModels.armor = ArmorModel;
+  CONFIG.Item.dataModels.equipment = EquipmentModel;
+  CONFIG.Item.dataModels.skill = SkillModel;
+  CONFIG.Item.dataModels.perk = PerkModel;
+  CONFIG.Actor.dataModels.hero = HeroModel;
+  CONFIG.Actor.dataModels.npc = NpcModel;
 
   apps.DocumentSheetConfig.registerSheet(foundry.documents.Actor, "ardoversum", ArdoversumHeroSheet, {
     types: ["hero"],
