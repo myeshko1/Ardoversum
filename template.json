@@ -26,51 +26,51 @@
          },
          "statistics": {
             "body": {
-               "value": "1d4",
+               "value": "d8",
                "abilities": {
-                  "athletics": [ "1d4", "", "" ],
-                  "agility": [ "1d4", "", "" ],
-                  "endurance": [ "1d4", "", "" ]
-               }
+                  "athletics": [ "d6", "", "" ],
+                  "agility": [ "d6", "", "" ],
+                  "endurance": [ "d8", "d6", "" ]
+               } 
             },
             "combat_prowess": {
-               "value": "1d4",
+               "value": "d8",
                "abilities": {
-                  "fighting": [ "1d4", "", "" ],
-                  "accuracy": [ "1d4", "", "" ],
-                  "tactics": [ "1d4", "", "" ]
+                  "fighting": [ "d10", "d6", "d4" ],
+                  "accuracy": [ "d8", "", "" ],
+                  "tactics": [ "d6", "d4", "" ]
                }
             },
             "practice": {
-               "value": "1d4",
+               "value": "d6",
                "abilities": {
-                  "craft": [ "1d4", "", "" ],
-                  "tinkery": [ "1d4", "", "" ],
-                  "healing": [ "1d4", "", "" ]
+                  "craft": [ "d6", "d4", "" ],
+                  "tinkery": [ "d8", "", "" ],
+                  "healing": [ "d4", "", "" ]
                }
             },
             "senses": {
-               "value": "1d4",
+               "value": "d10",
                "abilities": {
-                  "awareness": [ "1d4", "", "" ],
-                  "hiddenness": [ "1d4", "", "" ],
-                  "track": [ "1d4", "", "" ]
+                  "awareness": [ "d8", "d6", "" ],
+                  "hiddenness": [ "d6", "", "" ],
+                  "track": [ "d4", "", "" ]
                }
             },
             "mind": {
-               "value": "1d4",
+               "value": "d6",
                "abilities": {
-                  "focus": [ "1d4", "", "" ],
-                  "knowledge": [ "1d4", "", "" ],
-                  "investigation": [ "1d4", "", "" ]
+                  "focus": [ "d8", "d6", "" ],
+                  "knowledge": [ "d6", "", "" ],
+                  "investigation": [ "d6", "", "" ]
                }
             },
             "relations": {
-               "value": "1d4",
+               "value": "d4",
                "abilities": {
-                  "influence": [ "1d4", "", "" ],
-                  "insight": [ "1d4", "", "" ],
-                  "etiquette": [ "1d4", "", "" ]
+                  "influence": [ "d6", "d4", "" ],
+                  "insight": [ "d4", "", "" ],
+                  "etiquette": [ "d4", "", "" ]
                }
             }
          },
@@ -95,51 +95,51 @@
          },
          "statistics": {
             "body": {
-               "value": "1d4",
+               "value": "d4",
                "abilities": {
-                  "athletics": "1d4",
-                  "agility": "1d4",
-                  "endurance": "1d4"
+                  "athletics": "d4",
+                  "agility": "d4",
+                  "endurance": "d4"
                }
             },
             "combat_prowess": {
-               "value": "1d4",
+               "value": "d4",
                "abilities": {
-                  "fighting": "1d4",
-                  "accuracy": "1d4",
-                  "tactics": "1d4"
+                  "fighting": "d4",
+                  "accuracy": "d4",
+                  "tactics": "d4"
                }
             },
             "practice": {
-               "value": "1d4",
+               "value": "d4",
                "abilities": {
-                  "craft": "1d4",
-                  "tinkery": "1d4",
-                  "healing": "1d4"
+                  "craft": "d4",
+                  "tinkery": "d4",
+                  "healing": "d4"
                }
             },
             "senses": {
-               "value": "1d4",
+               "value": "d4",
                "abilities": {
-                  "awareness": "1d4",
-                  "hiddenness": "1d4",
-                  "track": "1d4"
+                  "awareness": "d4",
+                  "hiddenness": "d4",
+                  "track": "d4"
                }
             },
             "mind": {
-               "value": "1d4",
+               "value": "d4",
                "abilities": {
-                  "focus": "1d4",
-                  "knowledge": "1d4",
-                  "investigation": "1d4"
+                  "focus": "d4",
+                  "knowledge": "d4",
+                  "investigation": "d4"
                }
             },
             "relations": {
-               "value": "1d4",
+               "value": "d4",
                "abilities": {
-                  "influence": "1d4",
-                  "insight": "1d4",
-                  "etiquette": "1d4"
+                  "influence": "d4",
+                  "insight": "d4",
+                  "etiquette": "d4"
                }
             }
          },

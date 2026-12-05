@@ -1,0 +1,34 @@
+<div class="statistics">
+   {{#each statistics as |stat|}}
+      <section>
+         <header>
+            <label>{{stat.label}}</label>
+            <input
+               class="statistic-value"
+               type="text"
+               maxlength="3"
+               name="system.statistics.{{stat.key}}.value"
+               value="{{stat.value}}"
+            >
+         </header>
+         <main>
+            {{#each stat.abilities as |ability|}}
+               <article>
+                  <label>{{ability.label}}</label>
+                  {{#each ability.values as |value|}}
+                  {{#if value.value}}
+                     <input
+                        class="ability-value"
+                        type="text"
+                        maxlength="3"
+                        name="system.statistics.{{stat.key}}.abilities.{{ability.key}}.{{value.index}}"
+                        value="{{value.value}}"
+                     >
+                  {{/if}}
+                  {{/each}}
+               </article>
+            {{/each}}
+         </main>
+      </section>
+   {{/each}}
+</div>

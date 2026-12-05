@@ -1,76 +1,113 @@
-/* Wspólne style */
+/* Wspólne style dla wszystkich arkuszy */
+.window-content {
+  background: var(--bg-void);
+  color: var(--ink-white);
+  font-family: "Cinzel", "Times New Roman", Georgia, serif;
+  padding: 0;
+  border: none;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
 .ardoversum.sheet {
-  --bg-void: #070708;          /* Głęboka czerń tła */
-  --bg-panel: #111113;         /* Ciemny grafit na ramki i statystyki */
-  --bg-input: #000000;         /* Czysta czerń pod pola wpisywania */
-  --ink-white: #f2efe9;        /* Złamana biel (jak kość / pergamin) */
-  --ink-muted: #8a857c;        /* Przygaszony popiół na etykiety */
-  --blood-accent: #8a0303;     /* Subtelny akcent zaschniętej krwi (hover/focus) */
-  --gold-accent: #b49a62;      /* Subtelny akcent złota (hover/focus) */
+  --bg-void: #070708;
+  /* Głęboka czerń tła */
+  --bg-panel: #111113;
+  /* Ciemny grafit na ramki i statystyki */
+  --bg-input: #000000;
+  /* Czysta czerń pod pola wpisywania */
+  --ink-white: #f2efe9;
+  /* Złamana biel (jak kość / pergamin) */
+  --ink-muted: #8a857c;
+  /* Przygaszony popiół na etykiety */
+  --blood-accent: #8a0303;
+  /* Subtelny akcent zaschniętej krwi (hover/focus) */
+  --gold-accent: #b49a62;
+  /* Subtelny akcent złota (hover/focus) */
 
   --border-sharp: 1px solid var(--ink-white);
-  --border-double: 3px double var(--ink-white); /* Podwójna gotycka ramka */
+  --border-double: 3px double var(--ink-white);
 
-  .window-content {
-    background: var(--bg-void);
-    color: var(--ink-white);
-    font-family: "Cinzel", "Times New Roman", Georgia, serif;
-    padding: 0;
-    border: none;
-    overflow-y: auto;
-    scrollbar-gutter: stable;
-  }
+  /* Podwójna ramka */
   * {
     box-sizing: border-box;
   }
-}
 
-
-.ardoversum.sheet.actor {
-  /* Główny kontener */
-  .main {
+  main {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    border: var(--border-double);
-    padding: 14px;
-  }
-  .header {
-    display: grid;
-    grid-template-columns: 1fr 3fr;
+    padding: 10px;
     gap: 10px;
   }
-  .info {
+
+  header.item {
+    display: flex;
+    flex-direction: row;
+    gap: 6px;
+    justify-content: center;
+
+    img {
+      height: 65px;
+      width: 65px;
+      border: var(--border-sharp);
+    }
+
+    input {
+      background: transparent;
+      border-bottom: 1px solid var(--ink-white);
+      border-radius: 0;
+      color: var(--ink-white);
+      font-family: inherit;
+      font-size: 3rem;
+      font-weight: bold;
+      padding: 4px 2px;
+      height: 65px;
+      transition: all 0.2s ease;
+
+      &:focus {
+        outline: none;
+        background: rgba(138, 3, 3, 0.2);
+        border-bottom-color: var(--blood-accent);
+        box-shadow: none;
+      }
+    }
+  }
+
+  label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-muted);
+    border-bottom: 1px solid rgba(242, 239, 233, 0.2);
+    padding-bottom: 2px;
+  }
+}
+
+header.actor {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 10px;
+
+  section {
+    min-width: 200px;
     display: flex;
     flex-direction: column;
-    align-items: end;
+  }
+
+  .info {
     text-align: center;
+    padding: 8px;
     gap: 12px;
     background: var(--bg-panel);
-    padding: 12px;
     border: var(--border-double);
     box-shadow: 0 6px 15px rgba(0, 0, 0, 0.9);
-
-    > div {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    label {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: var(--ink-muted);
-      border-bottom: 1px solid rgba(242, 239, 233, 0.2);
-      padding-bottom: 2px;
-    }
 
     input {
       background: transparent;
       border: none;
       border-bottom: 1px solid var(--ink-white);
-      border-radius: 0; /* Ostre rogi - zero zaokrągleń */
+      border-radius: 0;
+      /* Ostre rogi - zero zaokrągleń */
       color: var(--ink-white);
       font-family: inherit;
       font-size: 1.1rem;
@@ -87,178 +124,188 @@
     }
   }
 
-  /* 3. SIATKA 6 STATYSTYK (BODY, COMBAT PROWESS, SENSES...) */
   .statistics {
     display: grid;
-    grid-template-columns: repeat(3, 1fr); /* 3 kolumny x 2 wiersze */
-    gap: 14px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
 
-    .stat-block {
+    section {
       display: flex;
       flex-direction: column;
-      background: var(--bg-panel);
-      border: var(--border-sharp);
-      
-      /*
-      padding: 10px 8px;
-      align-items: center;
-      position: relative;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-      */
+      border: var(--border-double);
+      padding: 0px;
 
-      /* Ozdobna wewnętrzna ramka jak na karcie tarota / rycinie */
-      &::after {
-        content: "";
-        position: absolute;
-        inset: 3px;
-        border: 1px solid rgba(242, 239, 233, 0.15);
-        pointer-events: none;
-      }
-
-      .stat {
-        display: flex;
-        flex-direction: row;
+      header {
+        padding: 3px;
+        gap: 0px;
         justify-content: center;
         align-items: center;
-        position: relative;
-        gap: 12px;
-        padding: 10px 8px;
-        border-bottom: var(--border-double); /* Oddziela cechę od biegłości */
+        text-align: center;
 
         label {
-          font-size: 1.25rem;
-          font-weight: bold;
-          text-transform: uppercase;
-          letter-spacing: 0.1em;
-          color: var(--ink-white);
-          margin: 0;
-          width:auto;
+          font-size: 1.2rem;
         }
-        
-        input[type="number"] {
-          width: 42px;
-          height: 32px;
-          background: var(--bg-input);
-          border: var(--border-sharp);
-          border-radius: 0;
-          color: var(--ink-white);
-          font-family: inherit;
-          font-size: 1.5rem;
-          font-weight: bold;
-          text-align: center;
-          padding: 0;
-          flex-shrink: 0;
-          
-          &:focus {
-            outline: none;
-            border-color: var(--blood-accent);
-            box-shadow: 0 0 10px rgba(138, 3, 3, 0.6);
-          }
+
+        input {
+          width: 38px;
+          height: 38px;
+          margin: 0px;
         }
       }
-      .abilities-list {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        padding: 10px 12px;
+
+      main {
+        border: var(--border-sharp);
+        margin: 2px;
+        gap: 0px;
+        text-align: end;
+        padding: 0px;
       }
-      .ability {
-        display: grid;
-        grid-template-columns: 1fr 34px;
-        align-items: center;
-        gap: 10px;
 
-        label {
-          text-align: right;
-          font-size: 0.85rem;
-          color: var(--ink-white);
-          cursor: pointer;
-        }
-        input[type="number"] {
-          width: 34px;
-          height: 28px;
-          background: var(--bg-input);
-          border: 1px solid rgba(242, 239, 233, 0.5);
-          color: var(--ink-white);
-          font-size: 1rem;
-          font-weight: bold;
-          text-align: center;
-          padding: 0;
+      input {
+        background: transparent;
+        border: var(--border-sharp);
+        color: var(--ink-white);
+        font-family: inherit;
+        font-size: 1.1rem;
+        font-weight: bold;
+        padding: 0px;
+        transition: all 0.2s ease;
+        width: 26px;
+        height: 26px;
+        text-align: center;
+        margin: 4px;
 
-          &:focus {
-            outline: none;
-            border-color: var(--blood-accent);
-          }
+        &:focus {
+          outline: none;
+          background: rgba(138, 3, 3, 0.2);
+          border-color: var(--blood-accent);
+          box-shadow: none;
         }
       }
     }
-  }
-  /* panel do walki */
-  .hero-sheet-panel {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    
-    .left {
-      display: flex;
-      flex-direction: column;
-    }
-    
-  }
 
-  /* 4. NAWIGACJA ZAKŁADEK (COMBAT / SKILL TREES / EQ & NOTES) */
-  .sheet-tabs {
-    display: flex;
-    border-top: var(--border-double);
-    border-bottom: var(--border-double);
-    background: var(--bg-panel);
-
-    .item {
-      flex: 1;
-      text-align: center;
-      padding: 10px 8px;
+    label {
+      font-size: 0.8rem;
       text-transform: uppercase;
-      letter-spacing: 0.15em;
-      font-size: 0.85rem;
+      letter-spacing: 0.1em;
       color: var(--ink-muted);
-      border-right: 1px solid rgba(242, 239, 233, 0.2);
-      text-decoration: none;
-      transition: all 0.2s ease;
-
-      &:last-child {
-        border-right: none;
-      }
+      border-bottom: 1px solid rgba(242, 239, 233, 0.2);
+      padding-bottom: 2px;
 
       &:hover {
+        outline: none;
+        background: rgba(138, 3, 3, 0.2);
         color: var(--ink-white);
-        background: rgba(255, 255, 255, 0.05);
-        text-shadow: 0 0 6px var(--ink-white);
+        border-color: var(--blood-accent);
+        box-shadow: none;
+        cursor: pointer;
       }
+    }
 
-      /* Aktywna zakładka - odwrócony wysoki kontrast (białe tło, czarny tekst) */
-      &.active {
-        background: var(--ink-white);
-        color: var(--bg-void);
-        font-weight: 900;
-        text-shadow: none;
-      }
+    header {
+      display: grid;
+      grid-template-columns: 1fr 48px;
+      align-items: center;
+      gap: 10px;
     }
   }
+}
 
-  /* 5. TREŚĆ ZAKŁADEK */
-  .lower_page {
-    background: var(--bg-panel);
+section.equipment {
+  border: var(--border-double);
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  padding: 6px;
+
+  input[type="number"] {
+    background: transparent;
     border: var(--border-sharp);
-    padding: 14px;
-    min-height: 280px;
+    color: var(--ink-white);
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: bold;
+    padding: 0px;
+    transition: all 0.2s ease;
+    width: 26px;
+    height: 26px;
+    text-align: center;
+    margin: 4px;
 
-    .tab {
-      display: none;
+    &:focus {
+      outline: none;
+      background: rgba(138, 3, 3, 0.2);
+      border-color: var(--blood-accent);
+      box-shadow: none;
+    }
+  }
+}
+
+
+/* panel do walki / combat.hbs */
+.hero-sheet-panel {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+
+  .left {
+    display: flex;
+    flex-direction: column;
+  }
+
+}
+
+/* 4. NAWIGACJA ZAKŁADEK (COMBAT / SKILL TREES / EQ & NOTES) */
+.sheet-tabs {
+  display: flex;
+  border-top: var(--border-double);
+  border-bottom: var(--border-double);
+  background: var(--bg-panel);
+
+  .item {
+    flex: 1;
+    text-align: center;
+    padding: 10px 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    border-right: 1px solid rgba(242, 239, 233, 0.2);
+    text-decoration: none;
+    transition: all 0.2s ease;
+
+    &:last-child {
+      border-right: none;
     }
 
-    .tab.active {
-      display: block;
-      animation: fadeInInk 0.25s ease-out;
+    &:hover {
+      color: var(--ink-white);
+      background: rgba(255, 255, 255, 0.05);
+      text-shadow: 0 0 6px var(--ink-white);
     }
+
+    /* Aktywna zakładka - odwrócony wysoki kontrast (białe tło, czarny tekst) */
+    &.active {
+      background: var(--ink-white);
+      color: var(--bg-void);
+      font-weight: 900;
+      text-shadow: none;
+    }
+  }
+}
+
+/* 5. TREŚĆ ZAKŁADEK */
+.lower_page {
+  background: var(--bg-panel);
+  border: var(--border-sharp);
+  padding: 14px;
+  min-height: 280px;
+
+  .tab {
+    display: none;
+  }
+
+  .tab.active {
+    display: block;
+    animation: fadeInInk 0.25s ease-out;
   }
 }
 
@@ -268,11 +315,9 @@
     opacity: 0;
     transform: translateY(4px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
-
-
-

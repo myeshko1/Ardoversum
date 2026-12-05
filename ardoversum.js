@@ -19,7 +19,8 @@ Hooks.once("init", async function () {
     "systems/ardoversum/templates/actors/parts/combat.hbs",
     "systems/ardoversum/templates/actors/parts/skill-trees.hbs",
     "systems/ardoversum/templates/actors/parts/notes.hbs",
-    "systems/ardoversum/templates/actors/parts/equipment.hbs"
+    "systems/ardoversum/templates/actors/parts/equipment.hbs",
+    "systems/ardoversum/templates/actors/parts/statistics.hbs"
   ]);
 
   CONFIG.Actor.dataModels.hero = HeroModel;

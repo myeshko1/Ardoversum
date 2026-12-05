@@ -4,8 +4,8 @@ export class ArdoversumHeroSheet extends api.HandlebarsApplicationMixin(sheets.A
   static DEFAULT_OPTIONS = {
     classes: ["ardoversum", "sheet", "actor"],
     position: {
-      width: 950,
-      height: 600
+      width: 960,
+      height: 680
     },
     window: {
       resizable: true
@@ -25,23 +25,242 @@ export class ArdoversumHeroSheet extends api.HandlebarsApplicationMixin(sheets.A
   static TABS = {
     "primary-tabs": {
       tabs: [
-        { id: "tab1" },
-        { id: "tab2" },
-        { id: "tab3" },
-        { id: "tab4" },
+        { id: "combat" },
+        { id: "skills" },
+        { id: "equipment" },
+        { id: "notes" },
       ],
-      initial: "tab1"
+      initial: "combat"
     }
   };
-
   async _prepareContext(options) {
-    const context = await super._prepareContext(options);
-    context.actor = this.document;
-    context.system = this.document.system;
-    context.skillTrees = this.document.items.filter(item => item.type === "skill_tree");
-    context.perks = this.document.items.filter(item => item.type === "perk");
-    // Przekazanie stanu zakładek (aktywna klasa CSS) do szablonu
-    context.tabs = this._prepareTabs("primary-tabs");
+   const context = await super._prepareContext(options);
+   const statistics = [
+      {
+         key: "body",
+         label: "Ciało",
+         value: this.actor.system.statistics.body.value,
+         abilities: [
+            {
+               key: "athletics",
+               label: "Atletyka",
+               values: this.actor.system.statistics.body.abilities.athletics.map(
+                  (value, index) => ({
+                     index,
+                     value
+                  })
+               )
+            },
+            {
+               key: "agility",
+               label: "Zręczność",
+               values: this.actor.system.statistics.body.abilities.agility.map(
+                  (value, index) => ({
+                     index,
+                     value
+                  })
+               )
+            },
+            {
+               key: "endurance",
+               label: "Wytrwałość",
+               values: this.actor.system.statistics.body.abilities.endurance.map(
+                  (value, index) => ({
+                     index,
+                     value
+                  })
+               )
+            }
+         ]
+      },
+      {
+         key: "combat_prowess",
+         label: "Walka",
+         value: this.actor.system.statistics.combat_prowess.value,
+         abilities: [
+            {
+               key: "fighting",
+               label: "Fechtunek",
+               values: this.actor.system.statistics.combat_prowess.abilities.fighting.map(
+                  (value, index) => ({
+                     index,
+                     value
+                  })
+               )
+            },
+            {
+               key: "accuracy",
+               label: "Celność",
+               values: this.actor.system.statistics.combat_prowess.abilities.accuracy.map(
+                  (value, index) => ({
+                     index,
+                     value
+                  })
+               )
+            },
+            {
+               key: "tactics",
+               label: "Taktyka",
+               values: this.actor.system.statistics.combat_prowess.abilities.tactics.map(
+                  (value, index) => ({
+                     index,
+                     value
+                  })
+               )
+            }
+         ]
+      },
+      {
+         key: "practice",
+         label: "Praktyka",
+         value: this.actor.system.statistics.practice.value,
+         abilities: [
+            {
+               key: "craft",
+               label: "Rzemiosło",
+               values: this.actor.system.statistics.practice.abilities.craft.map(
+                  (value, index) => ({
+                     index,
+                     value
+                  })
+               )
+            },
+            {
+               key: "tinkery",
+               label: "Zaradność",
+               values: this.actor.system.statistics.practice.abilities.tinkery.map(
+                  (value, index) => ({
+                     index,
+                     value
+                  })
+               )
+            },
+            {
+               key: "healing",
+               label: "Leczenie",
+               values: this.actor.system.statistics.practice.abilities.healing.map(
+                  (value, index) => ({
+                     index,
+                     value
+                  })
+               )
+            }
+         ]
+      },
+      {
+         key: "senses",
+         label: "Zmysły",
+         value: this.actor.system.statistics.senses.value,
+         abilities: [
+            {
+               key: "awareness",
+               label: "Czujność",
+               values: this.actor.system.statistics.senses.abilities.awareness.map(
+                  (value, index) => ({
+                     index,
+                     value
+                  })
+               )
+            },
+            {
+               key: "hiddenness",
+               label: "Skrytość",
+               values: this.actor.system.statistics.senses.abilities.hiddenness.map(
+                  (value, index) => ({
+                     index,
+                     value
+                  })
+               )
+            },
+            {
+               key: "track",
+               label: "Śledzenie",
+               values: this.actor.system.statistics.senses.abilities.track.map(
+                  (value, index) => ({
+                     index,
+                     value
+                  })
+               )
+            }
+         ]
+      },
+      {
+         key: "mind",
+         label: "Umysł",
+         value: this.actor.system.statistics.mind.value,
+         abilities: [
+            {
+               key: "focus",
+               label: "Skupienie",
+               values: this.actor.system.statistics.mind.abilities.focus.map(
+                  (value, index) => ({
+                     index,
+                     value
+                  })
+               )
+            },
+            {
+               key: "knowledge",
+               label: "Wiedza",
+               values: this.actor.system.statistics.mind.abilities.knowledge.map(
+                  (value, index) => ({
+                     index,
+                     value
+                  })
+               )
+            },
+            {
+               key: "investigation",
+               label: "Śledztwo",
+               values: this.actor.system.statistics.mind.abilities.investigation.map(
+                  (value, index) => ({
+                     index,
+                     value
+                  })
+               )
+            }
+         ]
+      },
+      {
+         key: "relations",
+         label: "Relacje",
+         value: this.actor.system.statistics.relations.value,
+         abilities: [
+            {
+               key: "influence",
+               label: "Wpływ",
+               values: this.actor.system.statistics.relations.abilities.influence.map(
+                  (value, index) => ({
+                     index,
+                     value
+                  })
+               )
+            },
+            {
+               key: "insight",
+               label: "Obycie",
+               values: this.actor.system.statistics.relations.abilities.insight.map(
+                  (value, index) => ({
+                     index,
+                     value
+                  })
+               )
+            },
+            {
+               key: "etiquette",
+               label: "Etykieta",
+               values: this.actor.system.statistics.relations.abilities.etiquette.map(
+                  (value, index) => ({
+                     index,
+                     value
+                  })
+               )
+            }
+         ]
+      }
+    ];
+    context.statistics = statistics;
+
     return context;
-  }
+   }
 }
