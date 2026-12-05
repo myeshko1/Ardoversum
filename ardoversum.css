@@ -1,20 +1,16 @@
-/* ==========================================================================
-   ARDOVERSUM - GOTYCKI STYL WYSOKIEGO KONTRASTU (DARKEST / BLASPHEMOUS VIBE)
-   ========================================================================== */
-
-.ardoversum.sheet.actor {
-  /* 1. PALETA KOLORÓW I ZMIENNE */
+/* Wspólne style */
+.ardoversum.sheet {
   --bg-void: #070708;          /* Głęboka czerń tła */
   --bg-panel: #111113;         /* Ciemny grafit na ramki i statystyki */
   --bg-input: #000000;         /* Czysta czerń pod pola wpisywania */
   --ink-white: #f2efe9;        /* Złamana biel (jak kość / pergamin) */
   --ink-muted: #8a857c;        /* Przygaszony popiół na etykiety */
   --blood-accent: #8a0303;     /* Subtelny akcent zaschniętej krwi (hover/focus) */
-  
+  --gold-accent: #b49a62;      /* Subtelny akcent złota (hover/focus) */
+
   --border-sharp: 1px solid var(--ink-white);
   --border-double: 3px double var(--ink-white); /* Podwójna gotycka ramka */
 
-  /* Reset domyślnego tła okna Foundry */
   .window-content {
     background: var(--bg-void);
     color: var(--ink-white);
@@ -24,7 +20,13 @@
     overflow-y: auto;
     scrollbar-gutter: stable;
   }
+  * {
+    box-sizing: border-box;
+  }
+}
 
+
+.ardoversum.sheet.actor {
   /* Główny kontener */
   .main {
     display: flex;
@@ -32,7 +34,6 @@
     gap: 16px;
     border: var(--border-double);
     padding: 14px;
-    box-sizing: border-box;
   }
   .header {
     display: grid;

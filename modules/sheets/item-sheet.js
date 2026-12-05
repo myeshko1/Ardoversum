@@ -4,8 +4,11 @@ export class ArdoversumEquipmentSheet extends api.HandlebarsApplicationMixin(she
   static DEFAULT_OPTIONS = {
     classes: ["ardoversum", "sheet", "item"],
     position: {
-      width: 650,
+      width: 550,
       height: 600
+    },
+    window: {
+      resizable: true
     },
     form: {
       submitOnChange: true

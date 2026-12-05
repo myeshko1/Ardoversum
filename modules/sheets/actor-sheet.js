@@ -5,7 +5,7 @@ export class ArdoversumHeroSheet extends api.HandlebarsApplicationMixin(sheets.A
     classes: ["ardoversum", "sheet", "actor"],
     position: {
       width: 950,
-      height: 700
+      height: 600
     },
     window: {
       resizable: true
