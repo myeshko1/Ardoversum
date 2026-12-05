@@ -33,7 +33,6 @@
     border: var(--border-double);
     padding: 14px;
     box-sizing: border-box;
-    width: 100%;
   }
   .header {
     display: grid;

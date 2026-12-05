@@ -4,8 +4,8 @@ export class ArdoversumHeroSheet extends api.HandlebarsApplicationMixin(sheets.A
   static DEFAULT_OPTIONS = {
     classes: ["ardoversum", "sheet", "actor"],
     position: {
-      width: 1250,
-      height: 900
+      width: 950,
+      height: 700
     },
     window: {
       resizable: true
@@ -17,7 +17,7 @@ export class ArdoversumHeroSheet extends api.HandlebarsApplicationMixin(sheets.A
 
   static PARTS = {
     main: {
-      template: "systems/ardoversum/templates/sheets/actor.hbs"
+      template: "systems/ardoversum/templates/actors/hero.hbs"
     }
   };
 

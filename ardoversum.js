@@ -5,7 +5,7 @@ import { EquipmentModel } from "./modules/data/items/equipment.js";
 // import { PerkModel } from "./modules/data/items/perk.js";
 import { HeroModel } from "./modules/data/actors/hero.js";
 // import { NpcModel } from "./modules/data/actors/npc.js";
-import { ArdoversumItemSheet } from "./modules/sheets/item-sheet.js";
+import { ArdoversumEquipmentSheet } from "./modules/sheets/item-sheet.js";
 import { ArdoversumHeroSheet } from "./modules/sheets/actor-sheet.js";
 // import { ArdoversumNpcSheet } from "./modules/sheets/npc-sheet.js";
 
@@ -16,18 +16,18 @@ Hooks.once("init", async function () {
 
   // Ładowanie partiali arkusza bohatera
   await foundry.applications.handlebars.loadTemplates([
-    "systems/ardoversum/templates/partials/combat.hbs",
-    "systems/ardoversum/templates/partials/skill-trees.hbs",
-    "systems/ardoversum/templates/partials/equipment.hbs",
-    "systems/ardoversum/templates/partials/notes.hbs"
+    "systems/ardoversum/templates/actors/parts/combat.hbs",
+    "systems/ardoversum/templates/actors/parts/skill-trees.hbs",
+    "systems/ardoversum/templates/actors/parts/notes.hbs",
+    "systems/ardoversum/templates/actors/parts/equipment.hbs"
   ]);
 
   CONFIG.Actor.dataModels.hero = HeroModel;
   // CONFIG.Actor.dataModels.npc = NpcModel;
   CONFIG.Item.dataModels = {
-    equipment: EquipmentModel,    
-    weapon: WeaponModel,
-    armor: ArmorModel
+    equipment: EquipmentModel    
+    // weapon: WeaponModel,
+    // armor: ArmorModel
   };
 
   // Rejestracja własnego arkusza bohatera
@@ -44,7 +44,7 @@ Hooks.once("init", async function () {
   apps.DocumentSheetConfig.registerSheet(
     foundry.documents.Item,
     "ardoversum",
-    ArdoversumItemSheet,
+    ArdoversumEquipmentSheet,
     {
       types: [
         "weapon",
@@ -52,7 +52,7 @@ Hooks.once("init", async function () {
         "equipment"
       ],
       makeDefault: true,
-      label: "Ardoversum – Karta przedmiotu"
+      label: "Ardoversum - Karta przedmiotu"
     }
   );
 
