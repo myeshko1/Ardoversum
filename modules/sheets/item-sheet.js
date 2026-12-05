@@ -1,6 +1,6 @@
 const { api, sheets } = foundry.applications;
 
-export class CustomItemSheet extends api.HandlebarsApplicationMixin(sheets.ItemSheetV2) {
+export class ArdoversumItemSheet extends api.HandlebarsApplicationMixin(sheets.ItemSheetV2) {
   static DEFAULT_OPTIONS = {
     classes: ["ardoversum", "sheet", "item"],
     position: {

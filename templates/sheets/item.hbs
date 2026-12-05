@@ -1,15 +1,8 @@
-<div class="ardoversum-item">
-    <header class="sheet-header">
-        <img
-            src="{{item.img}}"
-            data-edit="img"
-            width="80"
-            height="80"
-            alt="{{item.name}}"
-        />
-
-        <div class="item-header-fields">
-            <label>Nazwa przedmiotu</label>
+<div class="main">
+    <div class="header">
+        <div class="info">
+            <img src="{{item.img}}" alt="{{item.name}}" data-edit="img" title="{{item.name}}" />
+            <label>{{item.name}}</label>
             <input
                 type="text"
                 name="name"
@@ -17,14 +10,31 @@
                 placeholder="Nazwa przedmiotu"
             />
         </div>
-    </header>
+        <div class="quantity">
+            <label>Ilość</label>
+            <input type="number" name="system.quantity" value="{{system.quantity}}">
+        </div>
+        <div class="weight">
+            <label>Waga</label>
+            <input type="number" name="system.weight" value="{{system.weight}}">
+        </div>
+    </div>
+    <div class="type-specific">
+        <div class="qualities">
+            <label>Cechy</label>
+            <input type="text" name="system.quality" value="{{system.quality}}">
+        </div>
+        {{#if (eq item.type "weapon")}}
+            {{> "systems/ardoversum/templates/partials/weapon.hbs"}}
+        {{/if}}
 
-    <section class="sheet-body">
-        <h3>Opis przedmiotu</h3>
+        {{#if (eq item.type "armor")}}
+            {{> "systems/ardoversum/templates/partials/armor.hbs"}}
+        {{/if}}
 
-        <textarea
-            name="system.description.value"
-            placeholder="Opisz ten przedmiot..."
-        >{{system.description.value}}</textarea>
-    </section>
+    </div>
+    <div class="description">
+        <label>Opis</label>
+        <textarea name="system.description">{{system.description}}</textarea>
+    </div>
 </div>

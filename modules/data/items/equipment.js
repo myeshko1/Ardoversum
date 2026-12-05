@@ -21,7 +21,7 @@ export class EquipmentModel extends foundry.abstract.TypeDataModel {
         min: 0
       }),
 
-      description: new fields.StringField({
+      description: new fields.HTMLField({
         required: false,
         initial: ""
       }),
@@ -29,8 +29,7 @@ export class EquipmentModel extends foundry.abstract.TypeDataModel {
       ability: new fields.StringField({
         required: false,
         initial: ""
-      }),
-      
+      })
     };
   }
 }

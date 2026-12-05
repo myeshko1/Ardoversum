@@ -19,8 +19,8 @@
     background: var(--bg-void);
     color: var(--ink-white);
     font-family: "Cinzel", "Times New Roman", Georgia, serif;
-    padding: 14px;
-    border: var(--border-double);
+    padding: 0;
+    border: none;
     overflow-y: auto;
     scrollbar-gutter: stable;
   }
@@ -30,6 +30,10 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
+    border: var(--border-double);
+    padding: 14px;
+    box-sizing: border-box;
+    width: 100%;
   }
   .header {
     display: grid;
