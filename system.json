@@ -2,7 +2,7 @@
    "id": "ardoversum",
    "title": "Ardoversum: Kompendium Światła & Nocy",
    "description": "Ardoversum to przepełniony ciemnością świat, w którym bohaterowie są niczym biały płomyczek nadziei w otaczającej ich wszechobecnej czerni.",
-   "version": "0.2.4",
+   "version": "0.3.0",
    "compatibility": {
       "minimum": "14",
       "verified": 14
@@ -50,5 +50,5 @@
    },
    "url": "https://github.com/myeshko1/Ardoversum/",
    "manifest": "https://github.com/myeshko1/Ardoversum/releases/latest/download/system.json",
-   "download": "https://github.com/myeshko1/Ardoversum/releases/download/v0.2.4/system.zip"
+   "download": "https://github.com/myeshko1/Ardoversum/releases/download/v0.3.0/system.zip"
 }
