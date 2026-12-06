@@ -122,6 +122,39 @@ header.actor {
         box-shadow: none;
       }
     }
+
+    article {
+      display: flex;
+      flex-direction: row;
+      margin: auto;
+      label {
+        all:inherit;
+        color: var(--gold-accent);
+        font-size: 1.35rem;
+      }
+      input {
+        background: transparent;
+        border: var(--border-double);
+        border-color: var(--gold-accent);
+        color: var(--ink-white);
+        font-family: inherit;
+        font-size: 1.1rem;
+        font-weight: bold;
+        padding: 0px;
+        transition: all 0.2s ease;
+        width: 26px;
+        height: 26px;
+        text-align: center;
+        margin: 4px;
+
+        &:focus {
+          outline: none;
+          background: rgba(138, 3, 3, 0.2);
+          border-color: var(--blood-accent);
+          box-shadow: none;
+        }
+      }
+    }
   }
 
   .statistics {
@@ -132,8 +165,6 @@ header.actor {
     section {
       display: flex;
       flex-direction: column;
-      border: var(--border-double);
-      padding: 0px;
 
       header {
         padding: 3px;
@@ -159,6 +190,16 @@ header.actor {
         gap: 0px;
         text-align: end;
         padding: 0px;
+
+        article {
+          display: flex;
+          align-items: center;
+          margin: 6px;
+
+          input {
+            margin: 2px;
+          }
+        }
       }
 
       input {
@@ -184,13 +225,13 @@ header.actor {
       }
     }
 
-    label {
-      font-size: 0.8rem;
-      text-transform: uppercase;
+    button.ability-label {
+      border: none;
+      margin-left: auto;
+      font: inherit;
       letter-spacing: 0.1em;
-      color: var(--ink-muted);
       border-bottom: 1px solid rgba(242, 239, 233, 0.2);
-      padding-bottom: 2px;
+      width: 100%;
 
       &:hover {
         outline: none;
@@ -200,7 +241,11 @@ header.actor {
         box-shadow: none;
         cursor: pointer;
       }
+
+
+
     }
+
 
     header {
       display: grid;

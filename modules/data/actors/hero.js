@@ -56,13 +56,13 @@ export class HeroModel extends foundry.abstract.TypeDataModel {
       for (const name of abilityNames) {
         abilities[name] = new fields.ArrayField(
           new fields.StringField(),
-          { initial: ["1d4", "", ""] }
+          { initial: ["d6", "d4", ""] }
         );
       }
 
       return new fields.SchemaField({
         value: new fields.StringField({
-          initial: "1d4"
+          initial: "d6"
         }),
 
         abilities: new fields.SchemaField(abilities)

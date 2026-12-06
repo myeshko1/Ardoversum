@@ -1,34 +1,26 @@
 <div class="statistics">
    {{#each statistics as |stat|}}
-      <section>
-         <header>
-            <label>{{stat.label}}</label>
-            <input
-               class="statistic-value"
-               type="text"
-               maxlength="3"
-               name="system.statistics.{{stat.key}}.value"
-               value="{{stat.value}}"
-            >
-         </header>
-         <main>
-            {{#each stat.abilities as |ability|}}
-               <article>
-                  <label>{{ability.label}}</label>
-                  {{#each ability.values as |value|}}
-                  {{#if value.value}}
-                     <input
-                        class="ability-value"
-                        type="text"
-                        maxlength="3"
-                        name="system.statistics.{{stat.key}}.abilities.{{ability.key}}.{{value.index}}"
-                        value="{{value.value}}"
-                     >
-                  {{/if}}
-                  {{/each}}
-               </article>
+   <section>
+      <header>
+         <label>{{stat.label}}</label>
+         <input class="statistic-value" type="text" name="system.statistics.{{stat.key}}.value" value="{{stat.value}}">
+      </header>
+      <main>
+         {{#each stat.abilities as |ability|}}
+         <article>
+            <button type="button" class="ability-label" data-action="openTestDialog" data-statistic="{{stat.key}}"
+               data-ability="{{ability.key}}">
+               {{ability.label}}
+            </button>
+            {{#each ability.values as |value|}}
+            {{#if (or value.value (eq value.index 0))}}
+            <input class="ability-value" type="text"
+               name="system.statistics.{{stat.key}}.abilities.{{ability.key}}.{{value.index}}" value="{{value.value}}">
+            {{/if}}
             {{/each}}
-         </main>
-      </section>
+         </article>
+         {{/each}}
+      </main>
+   </section>
    {{/each}}
 </div>
