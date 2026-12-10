@@ -33,6 +33,14 @@
     box-sizing: border-box;
   }
 
+  .header-control[data-editable-mode-toggle] {
+    color: var(--ink-white);
+
+    &[aria-pressed="true"] {
+      color: var(--blood-accent);
+    }
+  }
+
   main {
     display: flex;
     flex-direction: column;
@@ -82,21 +90,6 @@
     padding-bottom: 2px;
   }
 
-  .editable-mode-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 0 8px;
-    color: var(--ink-white);
-    font-size: 0.8rem;
-    white-space: nowrap;
-    cursor: pointer;
-
-    input {
-      margin: 0;
-      accent-color: var(--gold-accent);
-    }
-  }
 }
 
 header.actor {
@@ -201,12 +194,20 @@ header.actor {
       justify-content: center;
       background: transparent;
       border: var(--border-sharp);
+      border-radius: 4px;
       color: var(--ink-white);
       font-family: inherit;
       font-size: 1.1rem;
       font-weight: bold;
       padding: 0;
       text-align: center;
+
+      &:hover {
+        outline: none;
+        background: rgba(138, 3, 3, 0.2);
+        border-color: var(--blood-accent);
+        box-shadow: none;
+      }
     }
 
     section {
@@ -264,6 +265,7 @@ header.actor {
       input {
         background: transparent;
         border: var(--border-sharp);
+        border-radius: 4px;
         color: var(--ink-white);
         font-family: inherit;
         font-size: 1.1rem;

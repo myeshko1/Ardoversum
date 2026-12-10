@@ -30,7 +30,7 @@ export class ArdoversumHeroSheet extends api.HandlebarsApplicationMixin(sheets.A
             await this._adjustHopePoints(-1, target);
          },
          toggleEditable: async function (event, target) {
-            this._editableMode = target.checked;
+            this._editableMode = !this._editableMode;
             await this.render({ force: true });
          }
       }
@@ -61,26 +61,23 @@ export class ArdoversumHeroSheet extends api.HandlebarsApplicationMixin(sheets.A
       const header = this.element.querySelector(":scope > header");
       if (!header) return;
 
-      let checkbox = header.querySelector("[data-editable-mode-toggle]");
-      if (!checkbox) {
-         const label = header.ownerDocument.createElement("label");
-         label.classList.add("editable-mode-toggle");
-         label.title = "Przełącz edycję statystyk";
-
-         checkbox = header.ownerDocument.createElement("input");
-         checkbox.type = "checkbox";
-         checkbox.dataset.editableModeToggle = "";
-         checkbox.dataset.action = "toggleEditable";
-         checkbox.addEventListener("change", (event) => event.stopPropagation());
-
-         label.append(checkbox, header.ownerDocument.createTextNode("Edycja"));
-         const controls = header.querySelector(".window-controls");
-         if (controls) header.insertBefore(label, controls);
-         else header.append(label);
+      let button = header.querySelector("[data-editable-mode-toggle]");
+      if (!button) {
+         button = header.ownerDocument.createElement("button");
+         button.type = "button";
+         button.classList.add("header-control", "icon", "fa-solid", "fa-pen-to-square");
+         button.title = "Przełącz edycję statystyk";
+         button.setAttribute("aria-label", button.title);
+         button.dataset.editableModeToggle = "";
+         button.dataset.action = "toggleEditable";
       }
 
-      checkbox.checked = this._editableMode && this.isEditable;
-      checkbox.disabled = !this.isEditable;
+      const firstControl = header.querySelector(".header-control:not([data-editable-mode-toggle])");
+      if (firstControl) firstControl.before(button);
+      else header.append(button);
+
+      button.setAttribute("aria-pressed", String(this._editableMode && this.isEditable));
+      button.disabled = !this.isEditable;
    }
 
    async _adjustHopePoints(amount, target) {
