@@ -165,7 +165,7 @@
       "equipment": {
          "quantity": 1,
          "weight": 0,
-         "qualities": [""],
+         "qualities": [],
          "description": ""
       },
       "weapon": {

@@ -21,6 +21,14 @@ export class EquipmentModel extends foundry.abstract.TypeDataModel {
         min: 0
       }),
 
+      qualities: new fields.ArrayField(
+        new fields.StringField(),
+        {
+          required: true,
+          initial: []
+        }
+      ),
+
       description: new fields.HTMLField({
         required: false,
         initial: ""

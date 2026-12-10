@@ -26,7 +26,9 @@ Hooks.once("init", async function () {
   CONFIG.Actor.dataModels.hero = HeroModel;
   // CONFIG.Actor.dataModels.npc = NpcModel;
   CONFIG.Item.dataModels = {
-    equipment: EquipmentModel    
+    equipment: EquipmentModel,
+    weapon: EquipmentModel,
+    armor: EquipmentModel
     // weapon: WeaponModel,
     // armor: ArmorModel
   };

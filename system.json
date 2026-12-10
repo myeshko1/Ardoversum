@@ -21,17 +21,26 @@
          "npc": {}
       },
       "Item": {
-         "perk": {"htmlFields": ["description.value"]},
-         "skill": {"htmlFields": ["description.value"]},
-         "injury": {"htmlFields": ["description.value"]},
-         "action": {"htmlFields": ["description.value"]},
-         "equipment": {"htmlFields": ["description.value"]},
-         "weapon": {"htmlFields": ["description.value"]},
-         "armor": {"htmlFields": ["description.value"]}
+         "perk": {"htmlFields": ["description"]},
+         "skill": {"htmlFields": ["description"]},
+         "injury": {"htmlFields": ["description"]},
+         "action": {"htmlFields": ["description"]},
+         "equipment": {"htmlFields": ["description"]},
+         "weapon": {"htmlFields": ["description"]},
+         "armor": {"htmlFields": ["description"]}
       }
    },
    "styles": [
       "ardoversum.css"
+   ],
+   "packs": [
+      {
+         "name": "basic-items",
+         "label": "Podstawowe przedmioty",
+         "system": "ardoversum",
+         "path": "packs/basic-items.db",
+         "type": "Item"
+      }
    ],
    "languages": [{
       "lang": "pl",

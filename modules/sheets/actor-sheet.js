@@ -2,6 +2,9 @@ import { openTestDialog } from "../core/test-dialog.js";
 const { api, sheets, apps } = foundry.applications;
 
 export class ArdoversumHeroSheet extends api.HandlebarsApplicationMixin(sheets.ActorSheetV2) {
+   get title() {
+    return this.document.name;
+  }
    _editableMode = false;
 
    static DEFAULT_OPTIONS = {

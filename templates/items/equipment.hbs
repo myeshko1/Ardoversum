@@ -16,10 +16,33 @@
             <label>Waga</label>
             <input type="number" name="system.weight" value="{{system.weight}}">
         </article>
-        <article>
-            <label>Cechy</label>
-            <input type="text" name="system.quality" value="{{system.quality}}">
-        </article>
+        <fieldset class="item-qualities">
+            <legend>Jakości</legend>
+            <div class="quality-list">
+                <div class="quality-names">
+                    {{#each assignedQualities as |quality|}}
+                        <button
+                            type="button"
+                            class="quality-name"
+                            data-action="toggleQualityDetails"
+                            data-quality-description="{{quality.description}}"
+                            aria-pressed="false"
+                        >{{quality.label}}</button>
+                    {{else}}
+                        <p>Brak przypisanych jakości.</p>
+                    {{/each}}
+                </div>
+                <p class="quality-description" hidden><strong></strong>: <span></span></p>
+            </div>
+            <button
+                type="button"
+                class="quality-add"
+                data-action="openQualityDialog"
+                aria-label="Edytuj jakości"
+                title="Edytuj jakości"
+                {{#unless editable}}disabled{{/unless}}
+            >+</button>
+        </fieldset>
         {{#if (eq item.type "weapon")}}
             {{> "systems/ardoversum/templates/items/parts/weapon.hbs"}}
         {{/if}}
@@ -29,8 +52,30 @@
         {{/if}}
     </section>
     <footer>
-        <label>Opis</label>
-        <textarea name="system.description">{{system.description}}</textarea>
+        <div class="item-description-header">
+            <label>Opis</label>
+            <button
+                type="button"
+                class="header-control icon fa-solid fa-pen-to-square"
+                data-html-mode-toggle
+                data-action="toggleHTMLDescriptionMode"
+                aria-label="Przełącz tryb edycji HTML opisu"
+                title="Przełącz tryb edycji HTML opisu"
+                aria-pressed="{{htmlDescriptionMode}}"
+                {{#unless editable}}disabled{{/unless}}
+            ></button>
+        </div>
+        {{#if htmlDescriptionMode}}
+            <prose-mirror
+                name="system.description"
+                value="{{system.description}}"
+                document-uuid="{{item.uuid}}"
+                class="sized item-description"
+                compact
+            >{{{system.description}}}</prose-mirror>
+        {{else}}
+            <div class="editor editor-content item-description">{{{enrichedDescription}}}</div>
+        {{/if}}
     </footer>
 </main>
    
