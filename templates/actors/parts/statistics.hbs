@@ -3,7 +3,11 @@
    <section>
       <header>
          <label>{{stat.label}}</label>
+         {{#if @root.editable}}
          <input class="statistic-value" type="text" name="system.statistics.{{stat.key}}.value" value="{{stat.value}}">
+         {{else}}
+         <span class="statistic-value">{{stat.value}}</span>
+         {{/if}}
       </header>
       <main>
          {{#each stat.abilities as |ability|}}
@@ -14,8 +18,12 @@
             </button>
             {{#each ability.values as |value|}}
             {{#if (or value.value (eq value.index 0))}}
+            {{#if @root.editable}}
             <input class="ability-value" type="text"
                name="system.statistics.{{stat.key}}.abilities.{{ability.key}}.{{value.index}}" value="{{value.value}}">
+            {{else}}
+            <span class="ability-value">{{value.value}}</span>
+            {{/if}}
             {{/if}}
             {{/each}}
          </article>

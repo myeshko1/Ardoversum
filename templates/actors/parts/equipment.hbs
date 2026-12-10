@@ -1,0 +1,22 @@
+<main>
+   <section>
+      <h1>Ekwipunek</h1>
+      <ul>
+         {{#each this.document.equipment as |equipmentId|}}
+            {{#with (lookup ../items equipmentId) as |item|}}
+               {{#if (eq item.type "equipment")}}
+                  <li>
+                     {{#if item.img}}<img src="{{item.img}}" alt="" width="32" height="32">{{/if}}
+                     {{item.name}}
+                  </li>
+               {{/if}}
+            {{else}}
+               <li>{{equipmentId}}</li>
+            {{/with}}
+         {{/each}}
+      </ul>
+   </section>
+   <section>
+      <h1>Efekty</h1>
+   </section>
+</main>
