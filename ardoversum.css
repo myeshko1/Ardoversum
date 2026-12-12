@@ -429,12 +429,512 @@ fieldset.item-qualities {
 .hero-sheet-panel {
   display: grid;
   grid-template-columns: 1fr 2fr;
+  gap: 10px;
 
   .left {
     display: flex;
     flex-direction: column;
+
+    h2 {
+      border: var(--border-double);
+      padding: 6px;
+    }
   }
 
+  .right {
+    padding: 6px;
+
+    .equipment-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      h1 {
+        flex: 1;
+        margin: 0;
+      }
+
+      > span {
+        white-space: nowrap;
+      }
+    }
+
+    h1 {
+      border: var(--border-sharp);
+    }
+  }
+}
+
+.combat-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 10px;
+  padding: 6px;
+
+  .combat-left,
+  .combat-right {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 10px;
+  }
+
+  .combat-section-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    border: var(--border-double);
+    padding: 6px;
+
+    h2 {
+      margin: 0;
+    }
+  }
+
+  .combat-action-icons {
+    display: flex;
+    gap: 4px;
+
+    span {
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border: var(--border-sharp);
+      background: var(--bg-input);
+    }
+  }
+
+  .weapon-list,
+  .armor-list,
+  .injury-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .weapon-item,
+  .armor-item,
+  .injury-item {
+    border: var(--border-double);
+    background: var(--bg-panel);
+  }
+
+  .weapon-item {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: stretch;
+
+    > * {
+      border-right: var(--border-sharp);
+      min-width: 0;
+    }
+
+    > :last-child {
+      border-right: none;
+    }
+  }
+
+  .weapon-item-image,
+  .armor-item-image,
+  .injury-item-image {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    background: var(--bg-input);
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .weapon-item-name,
+  .armor-item-name,
+  .injury-item-name {
+    display: flex;
+    align-items: center;
+    padding: 6px 8px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+  }
+
+  .weapon-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px;
+
+    span {
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border: var(--border-sharp);
+      background: var(--bg-input);
+    }
+  }
+
+  .weapon-item-qualities {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 8px;
+
+    span {
+      border: var(--border-sharp);
+      background: var(--bg-input);
+      padding: 2px 5px;
+    }
+  }
+
+  .combat-armor-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .combat-defense {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    strong {
+      display: grid;
+      place-items: center;
+      min-width: 48px;
+      min-height: 28px;
+      border: var(--border-sharp);
+      background: var(--bg-input);
+    }
+  }
+
+  .armor-item {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+
+    > * {
+      border-right: var(--border-sharp);
+      min-width: 0;
+    }
+
+    > :last-child {
+      border-right: none;
+    }
+  }
+
+  .armor-item-detail {
+    padding: 6px 8px;
+    overflow-wrap: anywhere;
+
+    > :first-child {
+      margin-top: 0;
+    }
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .combat-right h1 {
+    margin: 0;
+    border: var(--border-double);
+    padding: 6px;
+  }
+
+  .injury-item-values {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    align-items: stretch;
+
+    > * {
+      border-right: var(--border-sharp);
+      border-bottom: var(--border-sharp);
+    }
+
+    > :last-child {
+      border-right: none;
+    }
+  }
+
+  .injury-item-severity {
+    display: flex;
+    align-items: center;
+    padding: 6px 8px;
+  }
+
+  .injury-item-description {
+    padding: 6px 8px;
+    min-height: 32px;
+    overflow-wrap: anywhere;
+  }
+
+  .combat-empty {
+    border: var(--border-sharp);
+    padding: 8px;
+    margin: 0;
+  }
+}
+
+.effect-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  .effect-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    border: var(--border-sharp);
+    background: var(--bg-panel);
+    padding: 6px;
+  }
+
+  .effect-open {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    padding: 0;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--gold-accent);
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--gold-accent);
+      outline-offset: 2px;
+    }
+  }
+
+  .effect-icon {
+    display: block;
+    width: 32px;
+    height: 32px;
+    border: var(--border-sharp);
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .effect-name {
+    font-weight: bold;
+    overflow-wrap: anywhere;
+  }
+
+  input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--gold-accent);
+  }
+}
+
+.effect-script-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  .effect-script {
+    border: var(--border-sharp);
+    padding: 10px;
+
+    h3 {
+      margin: 0;
+    }
+  }
+
+  .effect-script-trigger {
+    color: var(--ink-muted);
+    margin: 4px 0;
+  }
+
+  .effect-script-code {
+    overflow: auto;
+    margin: 8px 0 0;
+    padding: 8px;
+    background: var(--bg-input);
+    color: var(--ink-white);
+    white-space: pre-wrap;
+  }
+}
+
+.ardoversum.sheet main.hero-sheet-panel {
+  display: grid;
+}
+
+.equipment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  .equipment-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    border: var(--border-sharp);
+    background: var(--bg-panel);
+
+    details {
+      width: 100%;
+      min-width: 0;
+    }
+
+    summary {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      cursor: pointer;
+      list-style: none;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &:hover {
+        background: rgba(138, 3, 3, 0.2);
+      }
+
+      &:focus-visible {
+        outline: 1px solid var(--gold-accent);
+        outline-offset: -2px;
+      }
+
+      .equipment-item-icon {
+        display: block;
+        width: 32px;
+        height: 32px;
+        border: var(--border-sharp);
+      }
+
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    .equipment-item-name {
+      font-weight: bold;
+      font-size: 1.5em;
+      overflow-wrap: anywhere;
+    }
+
+    .equipment-item-meta {
+      display: flex;
+      gap: 10px;
+      color: var(--ink-muted);
+      font-size: 1rem;
+      white-space: nowrap;
+
+      label {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      input {
+        font-size: 1.2rem;
+        text-align: center;
+        width: 2rem;
+        padding: 2px 2px;
+        color: var(--ink-white);
+        background: var(--bg-input);
+        border: var(--border-sharp);
+      }
+    }
+
+    .equipment-item-details {
+      border-top: 1px solid rgba(242, 239, 233, 0.2);
+    }
+
+    .equipment-item-qualities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px;
+
+      span {
+        border: var(--border-sharp);
+        background: var(--bg-input);
+        padding: 2px 6px;
+      }
+    }
+
+    .equipment-item-description {
+      border-top: 1px solid rgba(242, 239, 233, 0.2);
+      padding: 10px;
+
+      > :first-child {
+        margin-top: 0;
+      }
+
+      > :last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    .equipment-item-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 4px;
+
+      button {
+        display: grid;
+        place-items: center;
+        flex: 0 0 18px;
+        width: 18px;
+        min-width: 18px;
+        max-width: 18px;
+        height: 18px;
+        min-height: 18px;
+        max-height: 18px;
+        margin: 0;
+        padding: 0;
+        border: none;
+        background: none;
+        color: var(--ink-white);
+        font-size: 14px;
+        line-height: 1;
+        box-sizing: border-box;
+        cursor: pointer;
+
+        &:hover,
+        &:focus-visible {
+          color: var(--gold-accent);
+        }
+
+        &:focus-visible {
+          outline: 1px solid var(--gold-accent);
+          outline-offset: 2px;
+        }
+      }
+    }
+  }
 }
 
 /* 4. NAWIGACJA ZAKŁADEK (COMBAT / SKILL TREES / EQ & NOTES) */

@@ -1,28 +1,96 @@
-<div class="hero-sheet-panel">
-   <div class="left">
-      <div class="weapons">
-         <h2>Uzbrojenie</h2>
-         <div class="equipped">
-            Miecz / cechy
-            Łuk / cechy
-         </div>
-         <div class="actions">
-            Cięcie, Pchnięcie, Kontra
-         </div>
-      </div>
-      <div class="armors">
-         <h2>Opancerzenie</h2>
-         <div class="equipped">
-            <div class="armor-item">
-               <label>Hełm</label>
-               <input type="text" name="system.equipment.armor.helmet.name" value="{{system.equipment.armor.helmet.name}}">
+<main class="combat-layout">
+   <section class="combat-left">
+      <section class="combat-weapons">
+         <header class="combat-section-header">
+            <h2>Bronie</h2>
+            <div class="combat-action-icons" aria-hidden="true">
+               <span><i class="fa-solid fa-hand-fist"></i></span>
+               <span><i class="fa-solid fa-shield"></i></span>
+               <span><i class="fa-solid fa-bolt"></i></span>
             </div>
+         </header>
+         <div class="weapon-list">
+            {{#each weapons as |weapon|}}
+               <article class="weapon-item">
+                  <span class="weapon-item-image">
+                     {{#if weapon.item.img}}
+                        <img src="{{weapon.item.img}}" alt="" width="48" height="48">
+                     {{/if}}
+                  </span>
+                  <span class="weapon-item-name">{{weapon.item.name}}</span>
+                  <span class="weapon-item-actions" aria-hidden="true">
+                     <span><i class="fa-solid fa-hand-fist"></i></span>
+                     <span><i class="fa-solid fa-shield"></i></span>
+                  </span>
+                  <span class="weapon-item-qualities">
+                     {{#each weapon.assignedQualities as |quality|}}
+                        <span>{{quality.label}}</span>
+                     {{else}}
+                        <span>Brak jakości</span>
+                     {{/each}}
+                  </span>
+               </article>
+            {{else}}
+               <p class="combat-empty">Brak przypisanych broni.</p>
+            {{/each}}
          </div>
-         <h3>Obrona [ 6 ]</h3>
-      </div>
-   </div>
-   <div class="right">
-      <h1>Urazy</h1>
+      </section>
 
-   </div>
-</div>
+      <section class="combat-armors">
+         <header class="combat-section-header combat-armor-header">
+            <h2>Pancerz</h2>
+            <span class="combat-defense">
+               <span>Obrona</span>
+               <strong>—</strong>
+            </span>
+         </header>
+         <div class="armor-list">
+            {{#each armors as |armor|}}
+               <article class="armor-item">
+                  <span class="armor-item-image">
+                     {{#if armor.item.img}}
+                        <img src="{{armor.item.img}}" alt="" width="48" height="48">
+                     {{/if}}
+                  </span>
+                  <span class="armor-item-name">{{armor.item.name}}</span>
+                  <span class="armor-item-detail">{{{armor.enrichedDescription}}}</span>
+               </article>
+            {{else}}
+               <p class="combat-empty">Brak przypisanego pancerza.</p>
+            {{/each}}
+         </div>
+      </section>
+   </section>
+
+   <section class="combat-right">
+      <h1>Urazy</h1>
+      <div class="injury-list">
+         {{#each system.injuries as |injury|}}
+            <article class="injury-item">
+               <div class="injury-item-values">
+                  <span class="injury-item-image" aria-hidden="true">
+                     <i class="fa-solid fa-user-injured"></i>
+                  </span>
+                  <span class="injury-item-name">
+                     {{#if injury.name}}
+                        {{injury.name}}
+                     {{else}}
+                        {{injury.location}}
+                     {{/if}}
+                  </span>
+                  {{#if injury.severity}}
+                     <span class="injury-item-severity">{{injury.severity}}</span>
+                  {{/if}}
+               </div>
+               {{#if injury.description}}
+                  <div class="injury-item-description">{{injury.description}}</div>
+               {{else}}
+                  <div class="injury-item-description">Brak opisu.</div>
+               {{/if}}
+            </article>
+         {{else}}
+            <p class="combat-empty">Brak przypisanych urazów.</p>
+         {{/each}}
+      </div>
+   </section>
+</main>

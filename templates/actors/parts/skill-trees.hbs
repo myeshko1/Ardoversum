@@ -1,5 +1,5 @@
-<div class="hero-sheet-panel">
-   <div class="left">
+<main class="hero-sheet-panel">
+   <section class="left">
       <h2>Perki</h2>
       {{#each perks}}
          <div class="perk item" data-item-id="{{id}}">
@@ -11,8 +11,8 @@
       {{else}}
          <p>Brak perków.</p>
       {{/each}}
-   </div>
-   <div class="right">
+   </section>
+   <section class="right">
       <h1>Umiejętności</h1>
       {{#each skillTrees}}
          <div class="skill-tree item" data-item-id="{{id}}">
@@ -41,5 +41,5 @@
       {{else}}
          <p>Brak drzewek umiejętności.</p>
       {{/each}}
-   </div>
-</div>
+   </section>
+</main>

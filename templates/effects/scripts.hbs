@@ -1,0 +1,17 @@
+<section class="tab {{#if tab.active}}active{{/if}}" data-group="sheet" data-tab="scripts">
+   <div class="effect-script-list">
+      {{#each scripts as |script|}}
+         <article class="effect-script">
+            <h3>{{#if script.label}}{{script.label}}{{else}}Skrypt{{/if}}</h3>
+            {{#if script.trigger}}<p class="effect-script-trigger">{{script.trigger}}</p>{{/if}}
+            {{#if script.script}}
+               <pre class="effect-script-code"><code>{{script.script}}</code></pre>
+            {{else}}
+               <p>Brak kodu skryptu.</p>
+            {{/if}}
+         </article>
+      {{else}}
+         <p>Brak skryptów przypisanych do efektu.</p>
+      {{/each}}
+   </div>
+</section>

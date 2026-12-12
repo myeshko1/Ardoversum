@@ -1,22 +1,115 @@
-<main>
-   <section>
-      <h1>Ekwipunek</h1>
-      <ul>
-         {{#each this.document.equipment as |equipmentId|}}
-            {{#with (lookup ../items equipmentId) as |item|}}
-               {{#if (eq item.type "equipment")}}
-                  <li>
-                     {{#if item.img}}<img src="{{item.img}}" alt="" width="32" height="32">{{/if}}
-                     {{item.name}}
-                  </li>
-               {{/if}}
-            {{else}}
-               <li>{{equipmentId}}</li>
-            {{/with}}
+<main class="hero-sheet-panel">
+   <section class="left">
+      <h2>Efekty</h2>
+      <div class="effect-list">
+         {{#each effects as |effect|}}
+            <article class="effect-item">
+               <button
+                  type="button"
+                  class="effect-open"
+                  data-action="openEffect"
+                  data-effect-id="{{effect.id}}"
+                  title="Otwórz efekt"
+               >
+                  <span class="effect-icon">
+                     {{#if effect.img}}<img src="{{effect.img}}" alt="" width="32" height="32">{{/if}}
+                  </span>
+                  <span class="effect-name">{{effect.name}}</span>
+               </button>
+               <input
+                  type="checkbox"
+                  data-action="toggleEffect"
+                  data-effect-id="{{effect.id}}"
+                  aria-label="Przełącz efekt {{effect.name}}"
+                  {{#if effect.enabled}}checked{{/if}}
+               >
+            </article>
+         {{else}}
+            <p>Brak przypisanych efektów.</p>
+         {{/each}}
+      </div>
+   </section>
+   <section class="right">
+      <header class="equipment-header">
+         <h1>Ekwipunek</h1>
+         <span>Udźwig: <strong>{{carryWeight.current}} / {{carryWeight.max}}</strong></span>
+      </header>
+      <ul class="equipment-list">
+         {{#each equipment as |equipment|}}
+            <li class="equipment-item">
+               <details>
+                  <summary>
+                     <span class="equipment-item-icon">
+                        {{#if equipment.item.img}}
+                           <img src="{{equipment.item.img}}" alt="" width="32" height="32">
+                        {{/if}}
+                     </span>
+                     <span class="equipment-item-name">{{equipment.item.name}}</span>
+                     <span class="equipment-item-meta">
+                        <label>
+                           Ilość:
+                           <input
+                              type="number"
+                              min="0"
+                              step="any"
+                              value="{{equipment.item.system.quantity}}"
+                              data-action="updateEquipment"
+                              data-item-id="{{equipment.item.id}}"
+                              data-field="quantity"
+                              aria-label="Ilość przedmiotu {{equipment.item.name}}"
+                           >
+                        </label>
+                        <label>
+                           Waga:
+                           <input
+                              type="number"
+                              min="0"
+                              step="any"
+                              value="{{equipment.item.system.weight}}"
+                              data-action="updateEquipment"
+                              data-item-id="{{equipment.item.id}}"
+                              data-field="weight"
+                              aria-label="Waga przedmiotu {{equipment.item.name}}"
+                           >
+                        </label>
+                     </span>
+                  </summary>
+                  <div class="equipment-item-details">
+                     <div class="equipment-item-qualities">
+                        <strong>Jakości:</strong>
+                        {{#each equipment.assignedQualities as |quality|}}
+                           <span>{{quality.label}}</span>
+                        {{else}}
+                           <span>Brak przypisanych jakości.</span>
+                        {{/each}}
+                     </div>
+                     <div class="equipment-item-description">{{{equipment.enrichedDescription}}}</div>
+                  </div>
+               </details>
+               <div class="equipment-item-actions">
+                  <button
+                     type="button"
+                     data-action="openEquipment"
+                     data-item-id="{{equipment.item.id}}"
+                     aria-label="Edytuj przedmiot {{equipment.item.name}}"
+                     title="Edytuj przedmiot"
+                  >
+                     <i class="fa-solid fa-pencil" aria-hidden="true"></i>
+                  </button>
+                  <button
+                     type="button"
+                     data-action="deleteEquipment"
+                     data-item-id="{{equipment.item.id}}"
+                     aria-label="Usuń przedmiot {{equipment.item.name}}"
+                     title="Usuń przedmiot"
+                  >
+                     <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                  </button>
+               </div>
+            </li>
+         {{else}}
+            <li>Brak przypisanych przedmiotów typu equipment.</li>
          {{/each}}
       </ul>
-   </section>
-   <section>
-      <h1>Efekty</h1>
    </section>
 </main>

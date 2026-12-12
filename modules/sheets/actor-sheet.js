@@ -1,4 +1,5 @@
 import { openTestDialog } from "../core/test-dialog.js";
+import { getQualityDefinition } from "../core/quality-effects.js";
 const { api, sheets, apps } = foundry.applications;
 
 export class ArdoversumHeroSheet extends api.HandlebarsApplicationMixin(sheets.ActorSheetV2) {
@@ -35,6 +36,21 @@ export class ArdoversumHeroSheet extends api.HandlebarsApplicationMixin(sheets.A
          toggleEditable: async function (event, target) {
             this._editableMode = !this._editableMode;
             await this.render({ force: true });
+         },
+         openEffect: async function (event, target) {
+            await this._openEffect(target);
+         },
+         toggleEffect: async function (event, target) {
+            await this._toggleEffect(target);
+         },
+         openEquipment: async function (event, target) {
+            await this._openEquipment(target);
+         },
+         deleteEquipment: async function (event, target) {
+            await this._deleteEquipment(target);
+         },
+         updateEquipment: async function (event, target) {
+            await this._updateEquipment(target);
          }
       }
    };
@@ -94,6 +110,62 @@ export class ArdoversumHeroSheet extends api.HandlebarsApplicationMixin(sheets.A
       const updated = Math.max(0, current + amount);
       await this.actor.update({
          "system.additionals.hopePoints": updated
+      });
+   }
+
+   async _openEffect(target) {
+      const effect = Array.from(this.actor.allApplicableEffects(true)).find(
+         candidate => candidate.id === target.dataset.effectId
+      );
+      if (!effect) {
+         throw new Error(`Nie znaleziono efektu "${target.dataset.effectId}".`);
+      }
+
+      await effect.sheet.render({ force: true });
+   }
+
+   async _toggleEffect(target) {
+      const effect = Array.from(this.actor.allApplicableEffects(true)).find(
+         candidate => candidate.id === target.dataset.effectId
+      );
+      if (!effect) {
+         throw new Error(`Nie znaleziono efektu "${target.dataset.effectId}".`);
+      }
+
+      await effect.update({ disabled: !target.checked });
+   }
+
+   _getEquipmentItem(target) {
+      const item = this.actor.items.get(target.dataset.itemId);
+      if (!item || item.type !== "equipment") {
+         throw new Error(`Nie znaleziono przedmiotu "${target.dataset.itemId}".`);
+      }
+      return item;
+   }
+
+   async _openEquipment(target) {
+      await this._getEquipmentItem(target).sheet.render({ force: true });
+   }
+
+   async _deleteEquipment(target) {
+      await this._getEquipmentItem(target).deleteDialog();
+   }
+
+   async _updateEquipment(target) {
+      const item = this._getEquipmentItem(target);
+      const field = target.dataset.field;
+      if (!["quantity", "weight"].includes(field)) {
+         throw new Error(`Nieprawidłowe pole przedmiotu "${field}".`);
+      }
+
+      const value = target.valueAsNumber;
+      if (!Number.isFinite(value) || value < 0) {
+         target.value = item.system[field];
+         throw new Error("Ilość i waga przedmiotu muszą być nieujemnymi liczbami.");
+      }
+
+      await item.update({
+         [`system.${field}`]: value
       });
    }
 
@@ -326,6 +398,62 @@ export class ArdoversumHeroSheet extends api.HandlebarsApplicationMixin(sheets.A
          }
       ];
       context.statistics = statistics;
+      context.effects = Array.from(this.actor.allApplicableEffects(true)).map(effect => ({
+         id: effect.id,
+         img: effect.img,
+         name: effect.name,
+         enabled: !effect.disabled
+      }));
+      const bodyValue = this.actor.system.statistics.body.value;
+      const bodyDie = /^d(\d+)$/i.exec(bodyValue);
+      if (!bodyDie) {
+         throw new Error(`Nieprawidłowa wartość Ciała "${bodyValue}".`);
+      }
+      context.carryWeight = {
+         current: this.actor.items
+            .filter(item => item.type === "equipment")
+            .reduce(
+               (total, item) => total + item.system.weight * item.system.quantity,
+               0
+            ),
+         max: Number(bodyDie[1])
+      };
+      const prepareCombatItem = async item => ({
+         item,
+         assignedQualities: [...new Set(item.system.qualities ?? [])].map(id => ({
+            id,
+            label: getQualityDefinition(id)?.label ?? id
+         })),
+         enrichedDescription: await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+            item.system.description ?? "",
+            { async: true, relativeTo: item }
+         )
+      });
+      context.weapons = await Promise.all(
+         this.actor.items
+            .filter(item => item.type === "weapon")
+            .map(prepareCombatItem)
+      );
+      context.armors = await Promise.all(
+         this.actor.items
+            .filter(item => item.type === "armor")
+            .map(prepareCombatItem)
+      );
+      context.equipment = await Promise.all(
+         this.actor.items
+            .filter(item => item.type === "equipment")
+            .map(async item => ({
+               item,
+               assignedQualities: [...new Set(item.system.qualities ?? [])].map(id => ({
+                  id,
+                  label: getQualityDefinition(id)?.label ?? id
+               })),
+               enrichedDescription: await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+                  item.system.description ?? "",
+                  { async: true, relativeTo: item }
+               )
+            }))
+      );
 
       return context;
    }

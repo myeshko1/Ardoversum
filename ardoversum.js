@@ -1,12 +1,14 @@
 // import { WeaponModel } from "./modules/data/items/weapon.js";
 // import { ArmorModel } from "./modules/data/items/armor.js";
 import { EquipmentModel } from "./modules/data/items/equipment.js";
+import { ArdoversumActiveEffectModel } from "./modules/data/effects/active-effect.js";
 // import { SkillModel } from "./modules/data/items/skill.js";
 // import { PerkModel } from "./modules/data/items/perk.js";
 import { HeroModel } from "./modules/data/actors/hero.js";
 // import { NpcModel } from "./modules/data/actors/npc.js";
 import { ArdoversumEquipmentSheet } from "./modules/sheets/item-sheet.js";
 import { ArdoversumHeroSheet } from "./modules/sheets/actor-sheet.js";
+import { ArdoversumActiveEffectSheet } from "./modules/sheets/active-effect-sheet.js";
 // import { ArdoversumNpcSheet } from "./modules/sheets/npc-sheet.js";
 
 const { api, sheets, apps } = foundry.applications;
@@ -20,7 +22,8 @@ Hooks.once("init", async function () {
     "systems/ardoversum/templates/actors/parts/skill-trees.hbs",
     "systems/ardoversum/templates/actors/parts/notes.hbs",
     "systems/ardoversum/templates/actors/parts/equipment.hbs",
-    "systems/ardoversum/templates/actors/parts/statistics.hbs"
+    "systems/ardoversum/templates/actors/parts/statistics.hbs",
+    "systems/ardoversum/templates/effects/scripts.hbs"
   ]);
 
   CONFIG.Actor.dataModels.hero = HeroModel;
@@ -32,6 +35,8 @@ Hooks.once("init", async function () {
     // weapon: WeaponModel,
     // armor: ArmorModel
   };
+  CONFIG.ActiveEffect.dataModels ??= {};
+  CONFIG.ActiveEffect.dataModels.base = ArdoversumActiveEffectModel;
 
   // Rejestracja własnego arkusza bohatera
   apps.DocumentSheetConfig.registerSheet(
@@ -56,6 +61,15 @@ Hooks.once("init", async function () {
       ],
       makeDefault: true,
       label: "Ardoversum - Karta przedmiotu"
+    }
+  );
+  apps.DocumentSheetConfig.registerSheet(
+    foundry.documents.ActiveEffect,
+    "ardoversum",
+    ArdoversumActiveEffectSheet,
+    {
+      makeDefault: true,
+      label: "Ardoversum - Efekt"
     }
   );
 
